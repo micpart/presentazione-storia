@@ -455,8 +455,15 @@ var places=[
  {t:"I campi irrigati",p:["Fuori dalle mura c'erano i campi, coltivati soprattutto a orzo e irrigati con i canali. In Mesopotamia l'agricoltura produceva un surplus, cioè più di quanto serviva ai contadini.","Quel surplus manteneva sacerdoti, scribi, artigiani e operai: senza di esso le città non avrebbero potuto crescere."],q:"Perché il canale è importante quanto il campo?"}
 ];
 var cur=0,lastFocus=null;
-/* Foto reali: inserire qui, per ogni luogo, un oggetto {src:"data:image/jpeg;base64,...",alt:"...",credit:"Autore, licenza, fonte"}. Con null la scheda mostra solo il testo. */
-var PHOTOS=[null,null,null,null,null];
+/* Immagini dei luoghi (cartella img/). Sono ricostruzioni illustrative, non fotografie. */
+var CR="Ricostruzione illustrativa, non una fotografia: i dettagli sono ipotesi.";
+var PHOTOS=[
+ {src:"img/zigurat.jpg",alt:"Ricostruzione dello zigurat di Ur al tramonto, con le scalinate, le terrazze e il tempio in cima",credit:CR},
+ {src:"img/palazzo.jpg",alt:"Ricostruzione del palazzo reale e delle tombe reali di Ur, con lo zigurat sullo sfondo",credit:CR},
+ {src:"img/case.jpg",alt:"Ricostruzione di un quartiere di case di mattoni crudi a Ur, con persone al lavoro",credit:CR},
+ {src:"img/porto.jpg",alt:"Ricostruzione del porto sul canale di Ur, con barche e merci",credit:CR},
+ {src:"img/campi.jpg",alt:"Ricostruzione dei campi irrigati intorno a Ur, con canali, orzo e contadini",credit:CR}
+];
 function markPlace(i){
   $$(".hot").forEach(function(h,k){h.classList.toggle("on",k===i)});
   $$(".chip").forEach(function(c,k){c.setAttribute("aria-pressed",k===i?"true":"false")});
