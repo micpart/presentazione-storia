@@ -543,19 +543,37 @@ var Aud=(function(){
     drone:function(S,k){var a=ctx.createOscillator(),b=ctx.createOscillator(),g=ctx.createGain();a.frequency.value=55;b.frequency.value=82.4;g.gain.value=.04*k;a.connect(g);b.connect(g);g.connect(S.bus);a.start();b.start();S.srcs.push(a,b);lfo(g.gain,.1,.015*k,S.srcs)},
     steps:function(S,k){every(S,function(){var t=ctx.currentTime;burst(S.bus,300,t,.08,.06*k);burst(S.bus,300,t+.45,.08,.05*k)},3000,6000)},
     babble:function(S,k,n){
-      n=n||6;
-      for(var i=0;i<n;i++)(function(){
-        var o=ctx.createOscillator(),f1=ctx.createBiquadFilter(),f2=ctx.createBiquadFilter(),g=ctx.createGain(),m=ctx.createGain(),base=95+Math.random()*130;
-        o.type="sawtooth";o.frequency.value=base;f1.type="bandpass";f2.type="bandpass";f1.Q.value=5;f2.Q.value=7;g.gain.value=0;m.gain.value=.11*k;
-        o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(m);m.connect(S.bus);o.start();S.srcs.push(o);
-        lfo(o.frequency,5.5,base*.02,S.srcs);
-        (function syl(){var id=setTimeout(function(){
-          if(S.dead)return;var t=ctx.currentTime,v=VOW[Math.floor(Math.random()*VOW.length)];
-          f1.frequency.setTargetAtTime(v[0]*(.9+Math.random()*.2),t,.03);f2.frequency.setTargetAtTime(v[1]*(.9+Math.random()*.2),t,.03);
-          o.frequency.setTargetAtTime(base*(.9+Math.random()*.3),t,.05);
-          g.gain.setTargetAtTime(Math.random()<.6?.5+Math.random()*.5:0,t,.02);syl();
-        },90+Math.random()*230);S.timers.push(id)})();
-      })();
+      n=n||8;
+      var lp=ctx.createBiquadFilter(),room=ctx.createDelay(.5),fb=ctx.createGain(),wet=ctx.createGain(),mix=ctx.createGain();
+      lp.type="lowpass";lp.frequency.value=4200;room.delayTime.value=.07;fb.gain.value=.4;wet.gain.value=.3;mix.gain.value=k;
+      lp.connect(mix);lp.connect(room);room.connect(fb);fb.connect(room);room.connect(wet);wet.connect(mix);mix.connect(S.bus);
+      var RANGE=[[90,140],[105,160],[170,230],[190,250],[95,150],[260,320],[165,215],[115,170]];
+      for(var v=0;v<n;v++)(function(v){
+        var r=RANGE[v%RANGE.length],base=r[0]+Math.random()*(r[1]-r[0]);
+        var o=ctx.createOscillator(),g=ctx.createGain(),m=ctx.createGain();
+        o.type="sawtooth";o.frequency.value=base;g.gain.value=0;m.gain.value=.16;
+        var F=[[700,8,1],[1200,10,.6],[2600,12,.25]].map(function(p){var f=ctx.createBiquadFilter(),a=ctx.createGain();f.type="bandpass";f.frequency.value=p[0];f.Q.value=p[1];a.gain.value=p[2];o.connect(f);f.connect(a);a.connect(g);return f});
+        var br=src(),bf=ctx.createBiquadFilter(),bg=ctx.createGain();bf.type="bandpass";bf.frequency.value=2800;bf.Q.value=.8;bg.gain.value=.12;br.connect(bf);bf.connect(bg);bg.connect(g);S.srcs.push(br);
+        g.connect(m);m.connect(lp);o.start();S.srcs.push(o);lfo(o.frequency,5.2,base*.015,S.srcs);
+        function phrase(){
+          if(S.dead)return;
+          var t=ctx.currentTime+.05,t0=t,ns=3+Math.floor(Math.random()*6),pk=.5+Math.random()*.5;
+          for(var j=0;j<ns;j++){
+            var vw=VOW[Math.floor(Math.random()*VOW.length)],dur=.11+Math.random()*.12,fo=base*(1+.14*(1-j/ns)+(Math.random()-.5)*.08);
+            F[0].frequency.setTargetAtTime(vw[0]*(.92+Math.random()*.16),t,.025);
+            F[1].frequency.setTargetAtTime(vw[1]*(.92+Math.random()*.16),t,.025);
+            F[2].frequency.setTargetAtTime(2300+Math.random()*600,t,.025);
+            o.frequency.setTargetAtTime(fo,t,.04);
+            g.gain.setTargetAtTime(pk*(.6+Math.random()*.4),t,.02);
+            g.gain.setTargetAtTime(.04,t+dur*.65,.03);
+            if(Math.random()<.45){var sb=ctx.createBufferSource();sb.buffer=noise;var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=3500;var sg=ctx.createGain();env(sg,t,.05*pk,.05);sb.connect(hp);hp.connect(sg);sg.connect(m);sb.start(t,Math.random()*1.5,.08)}
+            t+=dur+.015+Math.random()*.04;
+          }
+          g.gain.setTargetAtTime(0,t,.04);
+          var id=setTimeout(phrase,(t-t0)*1000+300+Math.random()*2200);S.timers.push(id);
+        }
+        var id0=setTimeout(phrase,Math.random()*1800);S.timers.push(id0);
+      })(v);
     },
     farvoices:function(S,k){B.babble(S,k,3)},
     drum:function(S,k){every(S,function(){var t=ctx.currentTime;tone(S.bus,"sine",110,55,t,.5,.25*k);burst(S.bus,400,t,.06,.1*k);tone(S.bus,"sine",95,50,t+.5,.45,.16*k)},2600,3200)},
@@ -564,6 +582,20 @@ var Aud=(function(){
     oar:function(S,k){every(S,function(){splash(S.bus,ctx.currentTime,.09*k)},3000,6000)},
     cicada:function(S,k){[4100,4500].forEach(function(f){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.008*k;o.connect(g);g.connect(S.bus);o.start();S.srcs.push(o);lfo(g.gain,38,.008*k,S.srcs)})},
     pad:function(S,k){[146.83,220].forEach(function(f){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.03*k;o.connect(g);g.connect(S.bus);o.start();S.srcs.push(o);lfo(g.gain,.07,.015*k,S.srcs)})},
+    strings:function(S,k){
+      var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=520;lp.connect(S.bus);
+      [73.42,110.0,146.83].forEach(function(f,i){[-4,4].forEach(function(d){var o=ctx.createOscillator(),g=ctx.createGain();o.type="sawtooth";o.frequency.value=f;o.detune.value=d;g.gain.value=.012*k;o.connect(g);g.connect(lp);o.start();S.srcs.push(o);lfo(g.gain,.05+i*.02,.006*k,S.srcs)})});
+    },
+    solemn:function(S,k){
+      B.strings(S,k);
+      var DM=[[[220,2],[196,2],[174.61,2],[146.83,4]],[[261.63,2],[220,2],[196,1],[174.61,1],[146.83,4]],[[196,2],[174.61,2],[196,2],[220,1],[196,1],[146.83,4]]];
+      (function phrase(){
+        var t0=ctx.currentTime+.3,t=t0,m=DM[Math.floor(Math.random()*DM.length)],beat=.95;
+        pluck(73.42,t0,.3*k,S.bus);
+        m.forEach(function(n){pluck(n[0],t,.32*k,S.bus);pluck(n[0]/2,t,.12*k,S.bus);t+=n[1]*beat});
+        var id=setTimeout(function(){if(!S.dead)phrase()},(t-t0)*1000+3000+Math.random()*3000);S.timers.push(id);
+      })();
+    },
     temple:function(S,k){
       B.pad(S,k);
       (function phrase(){
@@ -577,8 +609,8 @@ var Aud=(function(){
   };
   var SC=[
     [["temple",.55],["wind",.3]],
-    [["drone",1.2],["drum",1],["fire",1],["bells",.5]],
-    [["babble",1.7],["murmur",.35],["knock",.4]],
+    [["solemn",.7],["fire",.5],["bells",.4]],
+    [["babble",1.3],["knock",.4],["wind",.12]],
     [["waves",1.3],["water",.7],["oar",1.2],["knock",.7],["farvoices",.9]],
     [["water",.8],["birds",1],["rustle",1],["cicada",1]]
   ];
@@ -700,7 +732,7 @@ var places=[
  {t:"Il porto sul canale",p:["Ur sorgeva vicino all'Eufrate e a una rete di canali. Le barche portavano e portavano via merci, perché i trasporti per acqua erano molto più comodi di quelli via terra.","Il porto era anche un luogo di scambi con città lontane."],q:"Che cosa mancava nella pianura mesopotamica e doveva arrivare da fuori?"},
  {t:"I campi irrigati",p:["Fuori dalle mura c'erano i campi, coltivati soprattutto a orzo e irrigati con i canali. In Mesopotamia l'agricoltura produceva un surplus, cioè più di quanto serviva ai contadini.","Quel surplus manteneva sacerdoti, scribi, artigiani e operai: senza di esso le città non avrebbero potuto crescere."],q:"Perché il canale è importante quanto il campo?"}
 ];
-var SND=["Musica di lira, inventata: non sappiamo come suonasse la musica sumerica.", "Un tamburo lento, torce che crepitano, un'eco di campane e un ambiente solenne.", "Il brusio delle voci del quartiere, con qualche rumore di vasellame.", "L'acqua del canale, il battere dei remi e le voci lontane del porto.", "Un piccolo canale, uccelli, cicale e il vento tra l'orzo."];
+var SND=["Musica di lira, inventata: non sappiamo come suonasse la musica sumerica.", "Musica lenta e solenne di lira, con archi cupi, torce che crepitano e una campana lontana. È musica inventata.", "Il chiacchiericcio di una piccola folla: voci sintetizzate, senza parole, con qualche rumore di vasellame.", "L'acqua del canale, il battere dei remi e le voci lontane del porto.", "Un piccolo canale, uccelli, cicale e il vento tra l'orzo."];
 var cur=0,lastFocus=null;
 /* Immagini dei luoghi (cartella img/). Sono ricostruzioni illustrative, non fotografie. */
 var CR="Ricostruzione illustrativa, non una fotografia: i dettagli sono ipotesi.";
