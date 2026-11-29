@@ -458,7 +458,7 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
     <header><div><p class="kicker" id="mk" style="margin:0 0 4px"></p><h3 id="mt" style="font-size:1.6rem;color:var(--ochre)"></h3></div><button class="xbtn" id="mx" type="button" aria-label="Chiudi">×</button></header>
     <div class="body" id="mb"></div>
-    <footer><button class="btn ghost" id="mprev" type="button">Luogo precedente</button><div class="mid"><button class="btn ghost sm" id="mlisten" type="button">Ascolta la scheda</button><button class="tg" id="mamb" type="button" aria-pressed="false">Attiva i suoni d'ambiente</button></div><button class="btn" id="mnext" type="button">Luogo successivo</button></footer>
+    <footer><button class="btn ghost" id="mprev" type="button">Luogo precedente</button><div class="mid"><button class="tg" id="mamb" type="button" aria-pressed="false">Attiva i suoni d'ambiente</button></div><button class="btn" id="mnext" type="button">Luogo successivo</button></footer>
   </div>
 </div>
 <script>
@@ -469,7 +469,7 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 
 /* ---------- AUDIO (tutto sintetizzato nel browser) ---------- */
 var Aud=(function(){
-  var ctx=null,master=null,amb=null,fx=null,analyser=null,noise=null,on=false,vol=.6,want=null,scene=null,lyreBus=null,lyreTimer=null,lyreDone=null;
+  var ctx=null,master=null,amb=null,fx=null,analyser=null,noise=null,on=false,vol=.6,want=null,scene=null;
   function init(){
     if(ctx)return true;
     var C=window.AudioContext||window.webkitAudioContext;
@@ -494,7 +494,7 @@ var Aud=(function(){
     on=b;
     if(ctx&&b&&ctx.state!=="running")ctx.resume();
     setMaster();
-    if(!b){stopScene();lyreStop()}else if(want!==null)startScene(want);
+    if(!b){stopScene()}else if(want!==null)startScene(want);
     ui();return on;
   }
   function alert_unsupported(){var t=$("#audtog");if(t)t.textContent="Audio non supportato"}
@@ -525,6 +525,13 @@ var Aud=(function(){
     o1.start(t);o2.start(t);o1.stop(t+2.3);o2.stop(t+2.3);
   }
 
+  function splash(bus,t,v){var s=ctx.createBufferSource();s.buffer=noise;var fl=ctx.createBiquadFilter();fl.type="bandpass";fl.frequency.value=1200;fl.Q.value=.8;var g=ctx.createGain();env(g,t,v,.4);s.connect(fl);fl.connect(g);g.connect(bus);s.start(t,Math.random()*1.5,.45)}
+  var VOW=[[700,1200],[500,1900],[350,2300],[500,900],[300,800],[600,1500]];
+  var MEL=[
+    [[293.66,1],[349.23,1],[392,1],[349.23,1],[293.66,2],[261.63,1],[293.66,1],[220,2],[196,1],[220,1],[261.63,1],[293.66,1],[349.23,2],[293.66,3]],
+    [[392,1],[349.23,1],[293.66,2],[261.63,1],[293.66,1],[349.23,2],[392,1],[440,1],[392,2],[293.66,3]],
+    [[220,2],[261.63,1],[293.66,1],[349.23,2],[293.66,1],[261.63,1],[220,3]]
+  ];
   /* ambienti */
   var B={
     wind:function(S,k){var n=band(S.bus,"bandpass",450,.7,.10*k,S.srcs);lfo(n.g.gain,.08,.06*k,S.srcs);lfo(n.f.frequency,.05,180,S.srcs)},
@@ -535,14 +542,45 @@ var Aud=(function(){
     rustle:function(S,k){var n=band(S.bus,"highpass",4000,.5,.02*k,S.srcs);lfo(n.g.gain,.2,.012*k,S.srcs)},
     drone:function(S,k){var a=ctx.createOscillator(),b=ctx.createOscillator(),g=ctx.createGain();a.frequency.value=55;b.frequency.value=82.4;g.gain.value=.04*k;a.connect(g);b.connect(g);g.connect(S.bus);a.start();b.start();S.srcs.push(a,b);lfo(g.gain,.1,.015*k,S.srcs)},
     steps:function(S,k){every(S,function(){var t=ctx.currentTime;burst(S.bus,300,t,.08,.06*k);burst(S.bus,300,t+.45,.08,.05*k)},3000,6000)},
+    babble:function(S,k,n){
+      n=n||6;
+      for(var i=0;i<n;i++)(function(){
+        var o=ctx.createOscillator(),f1=ctx.createBiquadFilter(),f2=ctx.createBiquadFilter(),g=ctx.createGain(),m=ctx.createGain(),base=95+Math.random()*130;
+        o.type="sawtooth";o.frequency.value=base;f1.type="bandpass";f2.type="bandpass";f1.Q.value=5;f2.Q.value=7;g.gain.value=0;m.gain.value=.11*k;
+        o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(m);m.connect(S.bus);o.start();S.srcs.push(o);
+        lfo(o.frequency,5.5,base*.02,S.srcs);
+        (function syl(){var id=setTimeout(function(){
+          if(S.dead)return;var t=ctx.currentTime,v=VOW[Math.floor(Math.random()*VOW.length)];
+          f1.frequency.setTargetAtTime(v[0]*(.9+Math.random()*.2),t,.03);f2.frequency.setTargetAtTime(v[1]*(.9+Math.random()*.2),t,.03);
+          o.frequency.setTargetAtTime(base*(.9+Math.random()*.3),t,.05);
+          g.gain.setTargetAtTime(Math.random()<.6?.5+Math.random()*.5:0,t,.02);syl();
+        },90+Math.random()*230);S.timers.push(id)})();
+      })();
+    },
+    farvoices:function(S,k){B.babble(S,k,3)},
+    drum:function(S,k){every(S,function(){var t=ctx.currentTime;tone(S.bus,"sine",110,55,t,.5,.25*k);burst(S.bus,400,t,.06,.1*k);tone(S.bus,"sine",95,50,t+.5,.45,.16*k)},2600,3200)},
+    fire:function(S,k){every(S,function(){burst(S.bus,7000,ctx.currentTime,.012,(.03+Math.random()*.05)*k)},60,260)},
+    waves:function(S,k){var a=band(S.bus,"lowpass",600,.5,.12*k,S.srcs);lfo(a.g.gain,.15,.08*k,S.srcs);var b=band(S.bus,"bandpass",1800,.7,.03*k,S.srcs);lfo(b.g.gain,.27,.02*k,S.srcs)},
+    oar:function(S,k){every(S,function(){splash(S.bus,ctx.currentTime,.09*k)},3000,6000)},
+    cicada:function(S,k){[4100,4500].forEach(function(f){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.008*k;o.connect(g);g.connect(S.bus);o.start();S.srcs.push(o);lfo(g.gain,38,.008*k,S.srcs)})},
+    pad:function(S,k){[146.83,220].forEach(function(f){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.03*k;o.connect(g);g.connect(S.bus);o.start();S.srcs.push(o);lfo(g.gain,.07,.015*k,S.srcs)})},
+    temple:function(S,k){
+      B.pad(S,k);
+      (function phrase(){
+        var t0=ctx.currentTime+.2,t=t0,m=MEL[Math.floor(Math.random()*MEL.length)],beat=.62;
+        m.forEach(function(n){pluck(n[0],t,.3*k,S.bus);t+=n[1]*beat});
+        for(var b=t0;b<t;b+=4*beat)pluck(146.83,b,.18*k,S.bus);
+        var id=setTimeout(function(){if(!S.dead)phrase()},(t-t0)*1000+2500+Math.random()*2500);S.timers.push(id);
+      })();
+    },
     knock:function(S,k){every(S,function(){var t=ctx.currentTime;tone(S.bus,"sine",150,90,t,.14,.07*k);burst(S.bus,1500,t,.03,.03*k)},2000,5000)}
   };
   var SC=[
-    [["wind",1],["bells",1]],
-    [["drone",1],["steps",1],["bells",.6]],
-    [["murmur",1],["wind",.35],["knock",.5]],
-    [["water",1],["knock",1],["murmur",.3]],
-    [["water",.8],["birds",1],["rustle",1]]
+    [["temple",.55],["wind",.3]],
+    [["drone",1.2],["drum",1],["fire",1],["bells",.5]],
+    [["babble",1.7],["murmur",.35],["knock",.4]],
+    [["waves",1.3],["water",.7],["oar",1.2],["knock",.7],["farvoices",.9]],
+    [["water",.8],["birds",1],["rustle",1],["cicada",1]]
   ];
   function startScene(i){
     want=i;
@@ -572,26 +610,7 @@ var Aud=(function(){
     else if(name==="bad"){tone(fx,"sine",120,60,t,.3,.3)}
   }
 
-  /* lira: melodia inventata, scala pentatonica */
-  function lyre(done){
-    if(!setOn(true))return false;
-    lyreStop();
-    lyreDone=done;
-    var beat=.6,t=ctx.currentTime+.15,start=t;
-    lyreBus=ctx.createGain();lyreBus.gain.value=1;lyreBus.connect(master);
-    var N=[[293.66,1],[349.23,1],[392,1],[349.23,1],[293.66,2],[261.63,1],[293.66,1],[220,2],[196,1],[220,1],[261.63,1],[293.66,1],[349.23,2],[293.66,3]];
-    var bar=0;
-    N.forEach(function(n){pluck(n[0],t,.32,lyreBus);t+=n[1]*beat});
-    for(var b=start;b<t;b+=4*beat){pluck(146.83,b,.2,lyreBus)}
-    lyreTimer=setTimeout(function(){lyreStop()},(t-start)*1000+2200);
-    return true;
-  }
-  function lyreStop(){
-    if(lyreTimer){clearTimeout(lyreTimer);lyreTimer=null}
-    if(lyreBus&&ctx){var b=lyreBus;lyreBus=null;b.gain.setTargetAtTime(0,ctx.currentTime,.1);setTimeout(function(){try{b.disconnect()}catch(e){}},600)}
-    var d=lyreDone;lyreDone=null;if(d)d();
-  }
-  return{toggle:toggle,setOn:setOn,isOn:function(){return on},setVol:setVol,duck:duck,scene:startScene,release:release,sfx:sfx,lyre:lyre,lyreStop:lyreStop,peak:peak,ui:ui};
+  return{toggle:toggle,setOn:setOn,isOn:function(){return on},setVol:setVol,duck:duck,scene:startScene,release:release,sfx:sfx,peak:peak,ui:ui};
 })();
 
 /* ---------- VOCE (sintesi vocale del dispositivo) ---------- */
@@ -672,14 +691,6 @@ var Voice=(function(){
 $("#audtog").addEventListener("click",function(){Aud.toggle()});
 $("#audvol").addEventListener("input",function(){Aud.setVol(this.value/100)});
 $("#stopvoice").addEventListener("click",function(){Voice.stop()});
-function txt(sel){return $$(sel).map(function(e){return e.textContent}).join(" ")}
-function addRow(after,btns,extra){
-  var row=document.createElement("div");row.className="listenrow";
-  btns.forEach(function(b){row.appendChild(b)});
-  if(extra){var n=document.createElement("p");n.className="note";n.style.margin="0";n.textContent=extra;row.appendChild(n)}
-  after.insertAdjacentElement("afterend",row);return row;
-}
-
 
 /* ---------- MAPPA ---------- */
 var places=[
@@ -689,6 +700,7 @@ var places=[
  {t:"Il porto sul canale",p:["Ur sorgeva vicino all'Eufrate e a una rete di canali. Le barche portavano e portavano via merci, perché i trasporti per acqua erano molto più comodi di quelli via terra.","Il porto era anche un luogo di scambi con città lontane."],q:"Che cosa mancava nella pianura mesopotamica e doveva arrivare da fuori?"},
  {t:"I campi irrigati",p:["Fuori dalle mura c'erano i campi, coltivati soprattutto a orzo e irrigati con i canali. In Mesopotamia l'agricoltura produceva un surplus, cioè più di quanto serviva ai contadini.","Quel surplus manteneva sacerdoti, scribi, artigiani e operai: senza di esso le città non avrebbero potuto crescere."],q:"Perché il canale è importante quanto il campo?"}
 ];
+var SND=["Musica di lira, inventata: non sappiamo come suonasse la musica sumerica.", "Un tamburo lento, torce che crepitano, un'eco di campane e un ambiente solenne.", "Il brusio delle voci del quartiere, con qualche rumore di vasellame.", "L'acqua del canale, il battere dei remi e le voci lontane del porto.", "Un piccolo canale, uccelli, cicale e il vento tra l'orzo."];
 var cur=0,lastFocus=null;
 /* Immagini dei luoghi (cartella img/). Sono ricostruzioni illustrative, non fotografie. */
 var CR="Ricostruzione illustrativa, non una fotografia: i dettagli sono ipotesi.";
@@ -708,7 +720,7 @@ function fillPlace(i){
   $("#mk").textContent="Luogo "+(i+1)+" di "+places.length;
   $("#mt").textContent=d.t;
   var fig=ph?"<figure><img src='"+ph.src+"' alt='"+ph.alt+"'><figcaption>"+ph.credit+"</figcaption></figure>":"";
-  $("#mb").innerHTML=fig+d.p.map(function(x){return "<p>"+x+"</p>"}).join("")+"<div class='ask'><b>Domanda per la classe:</b> "+d.q+"</div>";
+  $("#mb").innerHTML=fig+d.p.map(function(x){return "<p>"+x+"</p>"}).join("")+"<div class='ask'><b>Domanda per la classe:</b> "+d.q+"</div><p class='note' style='margin:12px 0 0'><b>Cosa si sente:</b> "+SND[i]+"</p>";
   $("#mprev").disabled=i===0;$("#mnext").disabled=i===places.length-1;
   $("#modal .dlg").scrollTop=0;
   markPlace(i);Voice.stop();Aud.scene(i);
@@ -727,9 +739,7 @@ function closePlace(){
 }
 $("#mx").addEventListener("click",closePlace);
 $("#mamb").addEventListener("click",function(){Aud.toggle()});
-if(!Voice.ok)$("#mlisten").style.display="none";
-$("#mlisten").addEventListener("click",function(){var d=places[cur];Voice.speak(d.t+". "+d.p.join(" ")+" Domanda per la classe. "+d.q,"narr",this)});
-$("#mlisten").dataset.label="Ascolta la scheda";
+
 $("#modal").addEventListener("click",function(e){if(e.target===this)closePlace()});
 $("#mprev").addEventListener("click",function(){if(cur>0)fillPlace(cur-1)});
 $("#mnext").addEventListener("click",function(){if(cur<places.length-1)fillPlace(cur+1)});
@@ -822,9 +832,8 @@ function renderVoices(p){
     return h;
   }
   var tip=Voice.best()>=30?"":"<p class='note' style='margin:8px 0 0'>Il tuo dispositivo ha solo voci di base, che suonano più robotiche. Su Edge scegli le voci con «Natural» (Elsa, Diego, Isabella). Su Mac puoi scaricare le versioni Premium o Enhanced da Impostazioni di Sistema → Accessibilità → Contenuto pronunciato → Voce di sistema → Gestisci voci.</p>";
-  box.innerHTML="<h3>Scegli le voci</h3><p class='note' style='margin:0'>Le voci con ★ sono quelle che il tuo dispositivo considera più naturali. Con «Automatica» scelgo io la migliore disponibile.</p><div class='vsel'><label>Voce di "+p.n.toLowerCase()+"<select id='vs-p'>"+opts(p.v)+"</select></label><label>Voce narrante (testi e schede)<select id='vs-n'>"+opts("narr")+"</select></label></div>"+tip;
+  box.innerHTML="<h3>Scegli le voci</h3><p class='note' style='margin:0'>Le voci con ★ sono quelle che il tuo dispositivo considera più naturali. Con «Automatica» scelgo io la migliore disponibile per questo personaggio.</p><div class='vsel'><label>Voce di "+p.n.toLowerCase()+"<select id='vs-p'>"+opts(p.v)+"</select></label></div>"+tip;
   $("#vs-p").addEventListener("change",function(){Voice.setOver(p.v,this.value)});
-  $("#vs-n").addEventListener("change",function(){Voice.setOver("narr",this.value)});
 }
 if(Voice.ok&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){var i=$$(".tab").map(function(t){return t.getAttribute("aria-selected")}).indexOf("true");if(i>=0)renderVoices(people[i])});
 showPerson(0);
@@ -902,8 +911,6 @@ function qshow(){
   order.forEach(function(k,pos){html+="<button class='opt' type='button' data-k='"+k+"'>"+d.o[k]+"</button>"});
   html+="</div><div class='fb' id='fb'></div><div class='btnrow'><button class='btn' id='qn' style='display:none'>"+(qi===Q.length-1?"Vedi il risultato":"Avanti")+"</button></div>";
   $("#quizbox").innerHTML=html;
-  var qq=$(".q",$("#quizbox"));
-  addRow(qq,[Voice.listenBtn("Ascolta la domanda",function(){var t=d.q;order.forEach(function(k,p){t+=" Risposta "+(p+1)+": "+d.o[k]+"."});return{t:t,p:"narr"}})]);
   $$(".opt").forEach(function(b){b.addEventListener("click",function(){
     if(locked)return;locked=true;
     var k=+b.getAttribute("data-k"),good=k===d.a;
@@ -920,18 +927,6 @@ function qend(){
   $("#qr").addEventListener("click",function(){qi=0;sc=0;qshow()});
 }
 qshow();
-
-/* ---------- ASCOLTO NELLE SEZIONI ---------- */
-var lyreBtn=document.createElement("button");lyreBtn.type="button";lyreBtn.className="btn ghost sm";lyreBtn.textContent="Ascolta la lira di Ur";
-lyreBtn.addEventListener("click",function(){
-  if(lyreBtn.getAttribute("aria-pressed")==="true"){Aud.lyreStop();return}
-  Voice.stop();
-  if(Aud.lyre(function(){lyreBtn.textContent="Ascolta la lira di Ur";lyreBtn.setAttribute("aria-pressed","false")})){lyreBtn.textContent="Ferma la lira";lyreBtn.setAttribute("aria-pressed","true")}
-});
-addRow($(".question"),[Voice.listenBtn("Ascolta l'introduzione",function(){return{t:txt("#inizio .lead")+" "+txt("#inizio .question"),p:"narr"}}),lyreBtn],"Melodia inventata, ispirata alle lire del cimitero reale di Ur, di alcuni secoli prima di Ur-Nammu. Non sappiamo come suonasse davvero la musica sumerica.");
-addRow($("#zigurat h2"),[Voice.listenBtn("Ascolta il testo",function(){return{t:txt("#zigurat > p:not(.kicker)"),p:"narr"}})]);
-addRow($("#economia h2"),[Voice.listenBtn("Ascolta il testo",function(){return{t:txt("#economia > p:not(.kicker)")+" "+fl.map(function(f,i){return (i+1)+". "+f[0]+". "+f[1]}).join(" "),p:"narr"}})]);
-addRow($("#scrittura h2"),[Voice.listenBtn("Ascolta il testo",function(){return{t:txt("#scrittura > p:not(.kicker):not(.note)"),p:"narr"}})]);
 
 /* ---------- NAVIGAZIONE ---------- */
 var secs=$$("main > section");
