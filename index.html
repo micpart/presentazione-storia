@@ -980,16 +980,29 @@ var Q=[
  {q:"Che cosa significa «cuneiforme»?",o:["Scrittura sacra","Scrittura a forma di cuneo","Scrittura dei re","Scrittura veloce"],a:1,e:"Viene dal latino cuneus, «cuneo»: i segni sembrano chiodi o cunei."},
  {q:"Con che cosa si scriveva sulle tavolette?",o:["Con una penna d'oca e inchiostro","Con un pennello e vernice","Con una cannuccia o uno stilo premuto sull'argilla umida","Con un coltello sulla pietra"],a:2,e:"L'argilla era abbondante e poco costosa; lo stilo lasciava il segno a forma di cuneo."},
  {q:"In quale città sono state trovate alcune delle più antiche tavolette con segni di scrittura?",o:["Uruk","Atene","Roma","Menfi"],a:0,e:"Uruk, nel sud della Mesopotamia, è stata chiamata «la prima città della storia»: le sue tavolette registravano beni e amministrazione."},
- {q:"Circa quanti mattoni cotti si stima fossero serviti per la sola parte bassa dello zigurat?",o:["72.000","720.000","7 milioni","70 milioni"],a:1,e:"Si stimano circa 720.000 mattoni cotti per la parte sotto la prima terrazza, senza contare il nucleo di mattoni crudi."}
+ {q:"Circa quanti mattoni cotti si stima fossero serviti per la sola parte bassa dello zigurat?",o:["72.000","720.000","7 milioni","70 milioni"],a:1,e:"Si stimano circa 720.000 mattoni cotti per la parte sotto la prima terrazza, senza contare il nucleo di mattoni crudi."},
+ {q:"Chi scavò lo zigurat di Ur negli anni Venti del Novecento?",o:["Howard Carter","Leonard Woolley","Heinrich Schliemann","Arthur Evans"],a:1,e:"Fu l'archeologo britannico Leonard Woolley, con una spedizione dei musei di Londra e Filadelfia. Howard Carter è legato all'Egitto, Schliemann a Troia, Evans a Creta."},
+ {q:"Quante grandi scalinate salivano alla prima terrazza dello zigurat?",o:["Una","Due","Tre","Dodici"],a:2,e:"Tre scalinate monumentali convergevano verso l'ingresso alla prima terrazza."},
+ {q:"A che cosa serviva il bitume nello zigurat?",o:["A decorare le pareti","A unire i mattoni e renderli impermeabili","A illuminare il tempio","A tenere lontani gli insetti"],a:1,e:"Il bitume è un catrame naturale: univa i mattoni cotti e proteggeva la costruzione dall'acqua."},
+ {q:"Che cosa c'era tra gli strati di mattoni del nucleo, oltre ai mattoni?",o:["Stuoie di canne","Lastre di marmo","Travi di cedro","Lamine d'oro"],a:0,e:"Tra gli strati correvano stuoie di canne, che rinforzavano la struttura. C'erano anche piccoli fori per far uscire l'acqua piovana."},
+ {q:"Quanto poteva pesare, al massimo, un mattone cotto dello zigurat?",o:["Circa 200 grammi","Circa 2 chili","Fino a circa 15 chili","Circa 100 chili"],a:2,e:"Un mattone cotto misurava circa 29 × 29 × 7 cm e poteva pesare fino a circa 15 kg."},
+ {q:"In quale periodo fu costruito lo zigurat di Ur?",o:["Nell'età della Terza dinastia di Ur (Ur III)","All'epoca dei Romani","Al tempo di Alessandro Magno","Nell'età del Bronzo europea, nel 500 a.C."],a:0,e:"Appartiene all'età di Ur III, circa 2110–2003 a.C., sotto i re Ur-Nammu e Shulgi."},
+ {q:"Come si chiama un sistema economico in cui i beni vengono raccolti da un'istituzione e poi distribuiti?",o:["Economia di mercato libera","Economia redistributiva","Economia del baratto","Economia digitale"],a:1,e:"Nell'epoca di Ur III gran parte della produzione veniva raccolta dal tempio e dallo Stato, registrata e poi ridistribuita."},
+ {q:"Chi registrava su tavolette le consegne di orzo e di altri beni?",o:["I soldati","I mercanti stranieri","Gli scribi","I contadini"],a:2,e:"Gli scribi tenevano la contabilità su tavolette di argilla. Di Ur III se ne conoscono circa 120.000."},
+ {q:"Che cos'è il «surplus» agricolo?",o:["Un raccolto rovinato","La parte di produzione che avanza oltre il bisogno di chi la produce","Una tassa sul bestiame","Un tipo di canale"],a:1,e:"Il surplus permetteva di mantenere sacerdoti, scribi, artigiani e operai che non lavoravano la terra."},
+ {q:"Che cosa significa il segno cuneiforme AN (o DINGIR)?",o:["Casa","Re","Dio, cielo","Acqua"],a:2,e:"AN/DINGIR indica «dio» o «cielo». Il segno per «re» è LUGAL e quello per «casa, tempio» è E₂."},
+ {q:"Qual è il nome sumerico dello zigurat di Ur?",o:["Etemenniguru","Babele","Marduk","Nippur"],a:0,e:"Si chiama Etemenniguru. Babele è un nome legato a Babilonia, mentre Marduk era il dio di Babilonia."},
+ {q:"Quali materiali mancavano nella pianura mesopotamica e arrivavano da lontano?",o:["Argilla e canne","Acqua e orzo","Pietre, legno e metalli","Sale e mattoni"],a:2,e:"In pianura abbondavano argilla e canne. Pietra, legno e metalli andavano portati da regioni lontane, e questo creava i commerci."}
 ];
-var qi=0,sc=0,order=[],locked=false;
+var QN=10,deck=[],qi=0,sc=0,order=[],locked=false;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function newDeck(){deck=shuffle(Q).slice(0,QN)}
 function qshow(){
-  locked=false;var d=Q[qi];
+  locked=false;var d=deck[qi];
   order=shuffle([0,1,2,3]);
-  var html="<div class='qmeta'><span>Domanda "+(qi+1)+" di "+Q.length+"</span><span>Punti: "+sc+"</span></div><div class='q'>"+d.q+"</div><div class='opts'>";
+  var html="<div class='qmeta'><span>Domanda "+(qi+1)+" di "+deck.length+"</span><span>Punti: "+sc+"</span></div><div class='q'>"+d.q+"</div><div class='opts'>";
   order.forEach(function(k,pos){html+="<button class='opt' type='button' data-k='"+k+"'>"+d.o[k]+"</button>"});
-  html+="</div><div class='fb' id='fb'></div><div class='btnrow'><button class='btn' id='qn' style='display:none'>"+(qi===Q.length-1?"Vedi il risultato":"Avanti")+"</button></div>";
+  html+="</div><div class='fb' id='fb'></div><div class='btnrow'><button class='btn' id='qn' style='display:none'>"+(qi===deck.length-1?"Vedi il risultato":"Avanti")+"</button></div>";
   $("#quizbox").innerHTML=html;
   $$(".opt").forEach(function(b){b.addEventListener("click",function(){
     if(locked)return;locked=true;
@@ -999,14 +1012,14 @@ function qshow(){
     $("#fb").innerHTML="<b>"+(good?"Esatto.":"Non proprio.")+"</b> "+d.e;Aud.sfx(good?"good":"bad");
     $("#qn").style.display="inline-block";$("#qn").focus();
   })});
-  $("#qn").addEventListener("click",function(){qi++;if(qi<Q.length)qshow();else qend()});
+  $("#qn").addEventListener("click",function(){qi++;if(qi<deck.length)qshow();else qend()});
 }
 function qend(){
-  var m=sc>=7?"Ottimo: puoi spiegare Ur a chiunque.":sc>=5?"Buon lavoro: rivedi la sezione dello zigurat per i dettagli che mancano.":"Riprova dopo aver riguardato la mappa e le sezioni sullo zigurat e sull'economia.";
-  $("#quizbox").innerHTML="<p class='kicker'>Risultato</p><div class='score'>"+sc+" / "+Q.length+"</div><p>"+m+"</p><button class='btn' id='qr' type='button'>Rifai il quiz</button>";
-  $("#qr").addEventListener("click",function(){qi=0;sc=0;qshow()});
+  var m=sc>=8?"Ottimo: puoi spiegare Ur a chiunque.":sc>=5?"Buon lavoro: rivedi la sezione dello zigurat per i dettagli che mancano.":"Riprova dopo aver riguardato la mappa e le sezioni sullo zigurat e sull'economia.";
+  $("#quizbox").innerHTML="<p class='kicker'>Risultato</p><div class='score'>"+sc+" / "+deck.length+"</div><p>"+m+"</p><button class='btn' id='qr' type='button'>Rifai il quiz</button>";
+  $("#qr").addEventListener("click",function(){qi=0;sc=0;newDeck();qshow()});
 }
-qshow();
+newDeck();qshow();
 
 /* ---------- NAVIGAZIONE ---------- */
 var secs=$$("main > section");
