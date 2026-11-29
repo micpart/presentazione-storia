@@ -86,8 +86,9 @@ section{padding:56px 0 24px;scroll-margin-top:44px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
 .tab{background:var(--night-2);border:1px solid var(--night-3);border-radius:8px;padding:10px 16px;font-weight:600}
 .tab[aria-selected="true"]{background:var(--ochre);color:var(--night);border-color:var(--ochre)}
-.person{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-@media(max-width:720px){.person{grid-template-columns:minmax(0,1fr)}}
+.person{display:grid;gap:20px;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.person{grid-template-columns:160px minmax(0,1fr)}.person>div:last-child{grid-column:1/-1}}
+@media(max-width:560px){.person{grid-template-columns:minmax(0,1fr)}}
 .person ul{padding-left:1.1em;margin:0}
 .person li{margin-bottom:.5em}
 .ask{background:var(--night-3);border-radius:10px;padding:12px 14px;margin-top:12px}
@@ -144,9 +145,9 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 .listenrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
 .quote{border-left:4px solid var(--ochre);padding-left:16px;font-size:1.12rem;margin:12px 0}
 .mid{display:flex;gap:8px;flex-wrap:wrap}
-.vsel{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:10px 0}
-.vsel label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
-.vsel select{font:inherit;padding:9px 10px;border-radius:8px;border:2px solid var(--night-3);background:var(--night);color:var(--sand)}
+.portrait{width:100%;max-width:200px;aspect-ratio:5/6;border-radius:14px;overflow:hidden;border:1px solid var(--night-3);background:var(--night)}
+.portrait svg,.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.pcap{font-size:.78rem;color:var(--muted);margin:6px 0 0;max-width:200px}
 /* popup luoghi */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,9,25,.78)}
 .modal.open{display:flex}
@@ -359,7 +360,6 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
   <p>Scegli un personaggio e ascolta come si presenta, in prima persona. Sono figure tipiche della società di Ur; le loro parole sono ricostruzioni didattiche, costruite a partire da ciò che gli studiosi sanno sul lavoro e sull'amministrazione di quel periodo. Le voci sono sintetizzate dal tuo dispositivo e cambiano da un computer all'altro.</p>
   <div class="tabs" role="tablist" aria-label="Personaggi" id="tabs"></div>
   <div class="card person" id="person" role="tabpanel" aria-live="polite"></div>
-  <div class="card" id="voicebox" style="margin-top:14px"></div>
 </section>
 
 <!-- ECONOMIA -->
@@ -841,6 +841,69 @@ var people=[
  {n:"Contadino",h:"Il campo e il canale",t:"Sono un contadino",v:"contadino",say:"Sono un contadino. Lavoro i campi di orzo e ogni anno ripulisco i canali, perché senza acqua non cresce niente. Una parte del raccolto la consegno al tempio e ai funzionari del re; in cambio ricevo razioni e protezione. A volte mi chiamano a lavorare per lo Stato, e allora devo lasciare il campo. Il mio lavoro nutre anche chi non tocca mai la terra.",s:"Il suo lavoro produce il surplus che mantiene tutti gli altri mestieri.",q:"Chi dipendeva dal lavoro del contadino, anche senza saperlo?"},
  {n:"Mercante",h:"Dal porto al mondo",t:"Sono un mercante",v:"mercante",say:"Sono un mercante. Carico sulle barche i prodotti della città, per esempio tessuti e cereali, e riporto indietro quello che qui in pianura manca: pietre, legno e metalli. Ogni scambio lo faccio scrivere su una tavoletta, così nessuno può contestarlo. Viaggio fino a città lontane, e così Ur resta legata a molte altre civiltà.",s:"Le merci arrivavano da regioni lontane, e questo collegava Ur ad altre civiltà.",q:"Quali materiali non si trovavano in Mesopotamia e quindi andavano comprati altrove?"}
 ];
+
+/* ---------- RITRATTI ---------- */
+var SK="#c98f62",DK="#2b1d14";
+function head(hy){
+  return '<rect x="88" y="'+(hy+26)+'" width="24" height="26" fill="#b97d52"/>'
+   +'<ellipse cx="70" cy="'+(hy+4)+'" rx="5" ry="8" fill="#b97d52"/><ellipse cx="130" cy="'+(hy+4)+'" rx="5" ry="8" fill="#b97d52"/>'
+   +'<ellipse cx="100" cy="'+hy+'" rx="30" ry="36" fill="'+SK+'"/>'
+   +'<ellipse cx="89" cy="'+hy+'" rx="3.4" ry="2.4" fill="'+DK+'"/><ellipse cx="111" cy="'+hy+'" rx="3.4" ry="2.4" fill="'+DK+'"/>'
+   +'<path d="M82 '+(hy-8)+' Q89 '+(hy-12)+'96 '+(hy-8)+' M104 '+(hy-8)+' Q111 '+(hy-12)+' 118 '+(hy-8)+'" stroke="'+DK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+   +'<path d="M100 '+(hy+2)+' L97 '+(hy+14)+' Q100 '+(hy+16)+' 103 '+(hy+14)+'" stroke="#9b6a43" stroke-width="2" fill="none" stroke-linecap="round"/>'
+   +'<path d="M92 '+(hy+22)+' Q100 '+(hy+26)+' 108 '+(hy+22)+'" stroke="#7a3f2c" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+}
+function bodyPath(col){return '<path d="M30 260 L30 200 Q30 160 76 150 L124 150 Q170 160 170 200 L170 260 Z" fill="'+col+'"/>'}
+var PORT={
+ sacerdote:function(){
+  return '<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ritratto illustrato di un sacerdote di Nanna"><defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1633"/><stop offset="1" stop-color="#34478f"/></linearGradient></defs>'
+  +'<rect width="200" height="240" fill="url(#gS)"/>'
+  +'<g fill="#f4ecd0"><circle cx="30" cy="30" r="1.6"/><circle cx="60" cy="60" r="1.2"/><circle cx="170" cy="90" r="1.4"/><circle cx="25" cy="110" r="1.2"/></g>'
+  +'<circle cx="150" cy="48" r="20" fill="#f2e6b8"/><circle cx="158" cy="43" r="18" fill="#1b2a63"/>'
+  +bodyPath("#f1e9d2")
+  +'<path d="M76 150 Q100 176 124 150 L124 158 Q100 186 76 158 Z" fill="#e0ac48"/><path d="M100 176 L100 214" stroke="#e0ac48" stroke-width="5"/>'
+  +head(94)
+  +'<path d="M70 84 Q72 56 100 54 Q128 56 130 84 Q122 66 100 65 Q78 66 70 84Z" fill="#b97d52" opacity=".35"/>'
+  +'<ellipse cx="100" cy="224" rx="34" ry="9" fill="#a8582f"/><ellipse cx="100" cy="220" rx="34" ry="8" fill="#c4693d"/><circle cx="90" cy="214" r="6" fill="#e0ac48"/><circle cx="104" cy="212" r="6" fill="#c9d36a"/><circle cx="116" cy="215" r="5" fill="#e0ac48"/></svg>';
+ },
+ scriba:function(){
+  return '<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ritratto illustrato di uno scriba con una tavoletta di argilla"><rect width="200" height="240" fill="#b98a55"/>'
+  +'<g fill="#9a6d3d"><rect x="10" y="20" width="36" height="22"/><rect x="52" y="20" width="36" height="22"/><rect x="94" y="20" width="36" height="22"/><rect x="136" y="20" width="36" height="22"/><rect x="10" y="52" width="36" height="22"/><rect x="52" y="52" width="36" height="22"/><rect x="136" y="52" width="36" height="22"/></g>'
+  +'<g stroke="#5a3a1a" stroke-width="1.5"><path d="M0 44H200M0 76H200"/></g>'
+  +bodyPath("#e9dcc0")+'<path d="M30 200 Q30 170 70 156 L70 260 L30 260Z" fill="#3d5fa5" opacity=".85"/>'
+  +head(98)
+  +'<path d="M69 92 Q70 56 100 54 Q130 56 131 92 Q125 70 100 69 Q75 70 69 92Z" fill="'+DK+'"/>'
+  +'<g transform="rotate(-8 140 190)"><rect x="112" y="168" width="52" height="42" rx="5" fill="#d9b27c" stroke="#6b4a24" stroke-width="2"/><g fill="#5a3a1a"><polygon points="120,178 132,178 126,190"/><polygon points="138,178 150,178 144,190"/><polygon points="120,196 132,196 126,205"/><polygon points="138,196 154,196 146,205"/></g></g>'
+  +'<path d="M150 200 L182 158" stroke="#6b4a24" stroke-width="4" stroke-linecap="round"/></svg>';
+ },
+ contadino:function(){
+  var ears='';for(var i=0;i<9;i++){var x=124+i*7,y=172-((i%3)*6);ears+='<path d="M'+x+' 232 L'+(x+2)+' '+y+'" stroke="#d4a940" stroke-width="2.4" stroke-linecap="round"/><path d="M'+(x+2)+' '+y+' l-4 -8 m4 8 l4 -8 m-4 14 l-4 -8 m4 8 l4 -8" stroke="#e6bd4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+  return '<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ritratto illustrato di un contadino con un fascio di orzo"><defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d99a"/><stop offset="1" stop-color="#e7b45b"/></linearGradient></defs>'
+  +'<rect width="200" height="240" fill="url(#gC)"/><rect y="150" width="200" height="90" fill="#cf9f3d"/>'
+  +'<g stroke="#a67a1f" stroke-width="2"><path d="M0 170H200M0 190H200M0 210H200"/></g>'
+  +'<g stroke="#5b7a2f" stroke-width="5" stroke-linecap="round"><path d="M22 150 L22 80"/><path d="M22 100 L8 84 M22 100 L36 84 M22 118 L8 102 M22 118 L36 102"/></g>'
+  +bodyPath("#8d6a3a")+'<path d="M76 150 Q100 170 124 150" stroke="#6b4a24" stroke-width="4" fill="none"/>'
+  +head(98)
+  +'<path d="M66 96 Q64 52 100 48 Q136 52 134 96 L126 84 Q100 62 74 84Z" fill="#e8dcc0"/><path d="M130 86 Q150 92 146 130 L134 110Z" fill="#dccfae"/><path d="M68 80 Q100 70 132 80" stroke="#8d6a3a" stroke-width="4" fill="none"/>'
+  +ears+'</svg>';
+ },
+ mercante:function(){
+  return '<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ritratto illustrato di un mercante accanto a un&apos;anfora"><defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d9a8"/><stop offset=".55" stop-color="#e9c48a"/><stop offset=".55" stop-color="#4f86d6"/><stop offset="1" stop-color="#2d5ea8"/></linearGradient></defs>'
+  +'<rect width="200" height="240" fill="url(#gM)"/>'
+  +'<path d="M18 128 Q50 142 94 128 L88 140 Q50 150 24 140Z" fill="#5a3a1a"/><path d="M56 128 L56 80 L84 126Z" fill="#efe3c4"/>'
+  +bodyPath("#c9983f")+'<path d="M30 220 L170 188" stroke="#7a4f1f" stroke-width="8"/>'
+  +head(98)
+  +'<path d="M70 96 Q74 142 100 148 Q126 142 130 96 Q122 126 100 128 Q78 126 70 96Z" fill="'+DK+'"/>'
+  +'<path d="M68 86 Q66 50 100 46 Q134 50 132 86 Q100 70 68 86Z" fill="#4a6fa5"/><path d="M70 80 Q100 62 130 80" stroke="#365482" stroke-width="3" fill="none"/>'
+  +'<path d="M150 232 Q136 220 142 192 Q146 178 158 178 Q170 178 172 192 Q178 220 164 232Z" fill="#a8582f"/><rect x="148" y="170" width="20" height="10" rx="3" fill="#8c4524"/><path d="M142 200 Q158 206 174 200" stroke="#e0ac48" stroke-width="4" fill="none"/></svg>';
+ }
+};
+function setPortrait(el,key,alt){
+  el.innerHTML=PORT[key]();
+  var im=new Image();im.alt=alt;
+  im.onload=function(){el.innerHTML="";el.appendChild(im)};
+  im.src="img/persone/"+key+".jpg";
+}
 var tabs=$("#tabs");
 people.forEach(function(p,i){
   var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.textContent=p.n;
@@ -849,25 +912,10 @@ people.forEach(function(p,i){
 function showPerson(i){
   var p=people[i];Voice.stop();
   $$(".tab").forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false")});
-  $("#person").innerHTML="<div><p class='kicker'>"+p.h+"</p><h3>"+p.t+"</h3><p class='quote'>«"+p.say+"»</p></div><div><p class='note'>"+p.s+"</p><div class='ask'><b>Domanda per la classe:</b> "+p.q+"</div><div class='listenrow' id='plisten'></div></div>";
+  $("#person").innerHTML="<div><div class='portrait' id='pport'></div><p class='pcap'>Illustrazione ricostruttiva, non una fotografia.</p></div><div><p class='kicker'>"+p.h+"</p><h3>"+p.t+"</h3><p class='quote'>«"+p.say+"»</p></div><div><p class='note'>"+p.s+"</p><div class='ask'><b>Domanda per la classe:</b> "+p.q+"</div><div class='listenrow' id='plisten'></div></div>";
+  setPortrait($("#pport"),p.v,"Ritratto di "+p.n.toLowerCase());
   $("#plisten").appendChild(Voice.listenBtn("Ascolta la sua voce",function(){return{t:p.say,p:p.v}}));
-  renderVoices(p);
 }
-function renderVoices(p){
-  var box=$("#voicebox");if(!box)return;
-  if(!Voice.ok){box.innerHTML="<h3>Voci</h3><p class='note' style='margin:0'>Questo browser non supporta la sintesi vocale: i pulsanti «Ascolta» non sono disponibili.</p>";return}
-  var l=Voice.list();
-  function opts(key){
-    var cur=Voice.over()[key]||"";
-    var h="<option value=''>Automatica</option>";
-    l.forEach(function(v){h+="<option value=\""+v.voiceURI+"\""+(v.voiceURI===cur?" selected":"")+">"+v.name+(Voice.score(v)>=30?" ★":"")+"</option>"});
-    return h;
-  }
-  var tip=Voice.best()>=30?"":"<p class='note' style='margin:8px 0 0'>Il tuo dispositivo ha solo voci di base, che suonano più robotiche. Su Edge scegli le voci con «Natural» (Elsa, Diego, Isabella). Su Mac puoi scaricare le versioni Premium o Enhanced da Impostazioni di Sistema → Accessibilità → Contenuto pronunciato → Voce di sistema → Gestisci voci.</p>";
-  box.innerHTML="<h3>Scegli le voci</h3><p class='note' style='margin:0'>Le voci con ★ sono quelle che il tuo dispositivo considera più naturali. Con «Automatica» scelgo io la migliore disponibile per questo personaggio.</p><div class='vsel'><label>Voce di "+p.n.toLowerCase()+"<select id='vs-p'>"+opts(p.v)+"</select></label></div>"+tip;
-  $("#vs-p").addEventListener("change",function(){Voice.setOver(p.v,this.value)});
-}
-if(Voice.ok&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){var i=$$(".tab").map(function(t){return t.getAttribute("aria-selected")}).indexOf("true");if(i>=0)renderVoices(people[i])});
 showPerson(0);
 
 /* ---------- ECONOMIA ---------- */
