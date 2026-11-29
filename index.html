@@ -56,6 +56,10 @@ section{padding:56px 0 24px;scroll-margin-top:44px}
 .fact{background:var(--night-2);border:1px solid var(--night-3);border-radius:10px;padding:14px}
 .fact b{display:block;font:400 1.7rem/1.1 var(--font-display);color:var(--ochre);font-variant-numeric:tabular-nums}
 .fact span{font-size:.92rem;color:var(--muted)}
+.facts.sm{grid-template-columns:1fr 1fr;gap:8px}
+.facts.sm .fact{padding:8px 10px}
+.facts.sm .fact b{font-size:1.05rem}
+.facts.sm .fact span{font-size:.78rem}
 /* mappa */
 .mapbox{border-radius:12px;overflow:hidden;border:1px solid var(--night-3);background:#e6d3a3}
 .mapbox svg{display:block;width:100%;height:auto}
@@ -281,7 +285,10 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <section id="zigurat">
   <p class="kicker">2 · Il monumento</p>
   <h2>Lo zigurat di Ur da vicino</h2>
-  <p>Lo zigurat è una torre a terrazze sulla cui cima sorgeva il tempio del dio. Quello di Ur ha un nome sumerico, <i>Etemenniguru</i>, e fu iniziato dal re Ur-Nammu. Muovi il cursore per costruirlo passo dopo passo.</p>
+  <p>Lo zigurat è una torre a terrazze sulla cui cima sorgeva il tempio del dio. Quello di Ur ha un nome sumerico, <i>Etemenniguru</i>, e fu iniziato dal re Ur-Nammu.</p>
+  <p>Il nucleo era di mattoni crudi, fatti di fango e canne e asciugati al sole. Il rivestimento esterno era di mattoni cotti uniti con il bitume, una specie di catrame naturale che rende impermeabile. Tra gli strati correvano stuoie di canne e c'erano piccoli fori per far uscire l'acqua piovana. Tre grandi scalinate salivano alla prima terrazza. Gli archeologi l'hanno scavato negli anni Venti del Novecento, con la guida di Leonard Woolley.</p>
+  <p class="note">Quello che si vede oggi è in parte ricostruito: il monumento fu restaurato già in antichità e di nuovo negli anni Ottanta del Novecento.</p>
+  <p>Muovi il cursore per costruirlo passo dopo passo.</p>
   <div class="grid">
     <div>
       <svg class="zigsvg" viewBox="0 0 600 320" role="img" aria-label="Lo zigurat di Ur costruito per fasi">
@@ -323,18 +330,13 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
           <p class="note" style="margin:0">Il calcolo conta solo la posa dei mattoni cotti. Restano fuori fabbricare e cuocere i mattoni, trasportarli e costruire il nucleo di mattoni crudi: per questo l'opera richiedeva molti anni e un'organizzazione statale.</p>
         </div>
       </div>
-      <div class="facts" style="grid-template-columns:1fr 1fr">
+      <div class="facts sm">
         <div class="fact"><b>≈ 64 × 46 m</b><span>base del monumento</span></div>
         <div class="fact"><b>21–30 m</b><span>altezza originaria stimata</span></div>
         <div class="fact"><b>29 × 29 × 7 cm</b><span>misure di un mattone cotto</span></div>
         <div class="fact"><b>fino a 15 kg</b><span>peso di un mattone cotto</span></div>
       </div>
     </div>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h3>Come era fatto</h3>
-    <p>Il nucleo era di mattoni crudi, fatti di fango e canne e asciugati al sole. Il rivestimento esterno era di mattoni cotti uniti con il bitume, una specie di catrame naturale che rende impermeabile. Tra gli strati correvano stuoie di canne e c'erano piccoli fori per far uscire l'acqua piovana. Tre grandi scalinate salivano alla prima terrazza. Gli archeologi l'hanno scavato negli anni Venti del Novecento, con la guida di Leonard Woolley.</p>
-    <p class="note" style="margin:0">Quello che si vede oggi è in parte ricostruito: il monumento fu restaurato già in antichità e di nuovo negli anni Ottanta del Novecento.</p>
   </div>
 </section>
 
