@@ -144,6 +144,9 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 .listenrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
 .quote{border-left:4px solid var(--ochre);padding-left:16px;font-size:1.12rem;margin:12px 0}
 .mid{display:flex;gap:8px;flex-wrap:wrap}
+.vsel{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:10px 0}
+.vsel label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+.vsel select{font:inherit;padding:9px 10px;border-radius:8px;border:2px solid var(--night-3);background:var(--night);color:var(--sand)}
 /* popup luoghi */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,9,25,.78)}
 .modal.open{display:flex}
@@ -356,6 +359,7 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
   <p>Scegli un personaggio e ascolta come si presenta, in prima persona. Sono figure tipiche della società di Ur; le loro parole sono ricostruzioni didattiche, costruite a partire da ciò che gli studiosi sanno sul lavoro e sull'amministrazione di quel periodo. Le voci sono sintetizzate dal tuo dispositivo e cambiano da un computer all'altro.</p>
   <div class="tabs" role="tablist" aria-label="Personaggi" id="tabs"></div>
   <div class="card person" id="person" role="tabpanel" aria-live="polite"></div>
+  <div class="card" id="voicebox" style="margin-top:14px"></div>
 </section>
 
 <!-- ECONOMIA -->
@@ -593,22 +597,43 @@ var Aud=(function(){
 /* ---------- VOCE (sintesi vocale del dispositivo) ---------- */
 var Voice=(function(){
   var ok=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
-  var btn=null,cur=0;
-  var M=/luca|eddy|reed|rocko|cosimo|diego|giorgio|paolo|male|uomo/i;
+  var btn=null,cur=0,over={};
+  try{over=JSON.parse(localStorage.getItem("ur-voci")||"{}")||{}}catch(e){over={}}
+  var M=/luca|eddy|reed|rocko|cosimo|diego|giorgio|paolo|grandpa|ludovico|male|uomo/i;
   var P={
     narr:{g:"any",k:0,pitch:1,rate:.98},
-    sacerdote:{g:"m",k:0,pitch:.65,rate:.8},
+    sacerdote:{g:"m",k:0,pitch:.7,rate:.82},
     scriba:{g:"f",k:1,pitch:1.1,rate:1.02},
-    contadino:{g:"m",k:1,pitch:.85,rate:.9},
-    mercante:{g:"m",k:2,pitch:1.2,rate:1.1}
+    contadino:{g:"m",k:1,pitch:.88,rate:.92},
+    mercante:{g:"m",k:2,pitch:1.15,rate:1.08}
   };
-  function voices(){return ok?speechSynthesis.getVoices().filter(function(v){return /^it/i.test(v.lang)}):[]}
-  function pick(g,k){
-    var v=voices();if(!v.length)return null;
-    var m=v.filter(function(x){return M.test(x.name)}),f=v.filter(function(x){return !M.test(x.name)});
-    var pool=g==="m"?m:g==="f"?f:v;if(!pool.length)pool=v;
-    return pool[k%pool.length];
+  function score(v){
+    var n=v.name+" "+(v.voiceURI||""),sc=0;
+    if(/natural|neural/i.test(n))sc+=50;
+    if(/premium/i.test(n))sc+=40;
+    if(/enhanced|migliorat|avanzat/i.test(n))sc+=30;
+    if(/google/i.test(n))sc+=20;
+    if(/siri/i.test(n))sc+=35;
+    if(v.localService===false)sc+=5;
+    if(/eddy|flo\b|grandma|grandpa|rocko|reed|sandy|shelley|bad news|bells|whisper|zarvox|albert|trinoids|cellos|organ/i.test(n))sc-=25;
+    return sc;
   }
+  function list(){
+    if(!ok)return[];
+    return speechSynthesis.getVoices().filter(function(v){return /^it/i.test(v.lang)}).sort(function(a,b){return score(b)-score(a)});
+  }
+  function byURI(u){var l=list();for(var i=0;i<l.length;i++)if(l[i].voiceURI===u)return l[i];return null}
+  function pick(key){
+    var prof=P[key]||P.narr,v=list();if(!v.length)return null;
+    if(over[key]){var o=byURI(over[key]);if(o)return o}
+    var m=v.filter(function(x){return M.test(x.name)}),f=v.filter(function(x){return !M.test(x.name)});
+    var pool=prof.g==="m"?m:prof.g==="f"?f:v;if(!pool.length)pool=v;
+    var i=prof.k%Math.min(pool.length,2);
+    if(score(pool[i])<30&&score(pool[0])>=30)i=0;
+    return pool[i];
+  }
+  function setOver(key,uri){if(uri)over[key]=uri;else delete over[key];try{localStorage.setItem("ur-voci",JSON.stringify(over))}catch(e){}}
+  function best(){var l=list();return l.length?score(l[0]):-1}
   function mark(on){
     if(btn){btn.textContent=on?"Ferma la voce":btn.dataset.label;btn.setAttribute("aria-pressed",on?"true":"false")}
     var s=$("#stopvoice");if(s)s.style.display=on?"inline-block":"none";
@@ -616,18 +641,20 @@ var Voice=(function(){
   }
   function finish(){mark(false);btn=null}
   function stop(){cur++;if(ok)speechSynthesis.cancel();finish()}
-  function speak(text,prof,b){
+  function speak(text,key,b){
     if(!ok)return;
     var same=!!b&&btn===b;
     stop();
     if(same)return;
-    var id=++cur;
+    var id=++cur,prof=P[key]||P.narr;
     var chunks=text.replace(/\s+/g," ").match(/[^.!?;:]+[.!?;:]*\s*/g)||[text];
     btn=b||null;mark(true);
-    var v=pick(prof.g,prof.k);
+    var v=pick(key),good=v&&score(v)>=30;
     chunks.forEach(function(c,i){
       var u=new SpeechSynthesisUtterance(c.trim());
-      u.lang="it-IT";if(v)u.voice=v;u.pitch=prof.pitch;u.rate=prof.rate;
+      u.lang="it-IT";if(v)u.voice=v;
+      u.pitch=good?1+(prof.pitch-1)*.35:prof.pitch;
+      u.rate=good?1+(prof.rate-1)*.6:prof.rate;
       if(i===chunks.length-1){u.onend=function(){if(id===cur)finish()};u.onerror=function(){if(id===cur)finish()}}
       speechSynthesis.speak(u);
     });
@@ -635,11 +662,10 @@ var Voice=(function(){
   function listenBtn(label,get){
     var b=document.createElement("button");b.type="button";b.className="btn ghost sm";b.dataset.label=label;b.textContent=label;
     if(!ok)b.style.display="none";
-    b.addEventListener("click",function(){var r=get();speak(r.t,P[r.p||"narr"],b)});
+    b.addEventListener("click",function(){var r=get();speak(r.t,r.p||"narr",b)});
     return b;
   }
-  if(ok&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){});
-  return{ok:ok,speak:speak,stop:stop,listenBtn:listenBtn};
+  return{ok:ok,speak:speak,stop:stop,listenBtn:listenBtn,list:list,score:score,pick:pick,setOver:setOver,best:best,over:function(){return over}};
 })();
 
 /* pulsanti audio fissi */
@@ -702,7 +728,7 @@ function closePlace(){
 $("#mx").addEventListener("click",closePlace);
 $("#mamb").addEventListener("click",function(){Aud.toggle()});
 if(!Voice.ok)$("#mlisten").style.display="none";
-$("#mlisten").addEventListener("click",function(){var d=places[cur];Voice.speak(d.t+". "+d.p.join(" ")+" Domanda per la classe. "+d.q,{g:"any",k:0,pitch:1,rate:.98},this)});
+$("#mlisten").addEventListener("click",function(){var d=places[cur];Voice.speak(d.t+". "+d.p.join(" ")+" Domanda per la classe. "+d.q,"narr",this)});
 $("#mlisten").dataset.label="Ascolta la scheda";
 $("#modal").addEventListener("click",function(e){if(e.target===this)closePlace()});
 $("#mprev").addEventListener("click",function(){if(cur>0)fillPlace(cur-1)});
@@ -783,7 +809,24 @@ function showPerson(i){
   $$(".tab").forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false")});
   $("#person").innerHTML="<div><p class='kicker'>"+p.h+"</p><h3>"+p.t+"</h3><p class='quote'>«"+p.say+"»</p></div><div><p class='note'>"+p.s+"</p><div class='ask'><b>Domanda per la classe:</b> "+p.q+"</div><div class='listenrow' id='plisten'></div></div>";
   $("#plisten").appendChild(Voice.listenBtn("Ascolta la sua voce",function(){return{t:p.say,p:p.v}}));
+  renderVoices(p);
 }
+function renderVoices(p){
+  var box=$("#voicebox");if(!box)return;
+  if(!Voice.ok){box.innerHTML="<h3>Voci</h3><p class='note' style='margin:0'>Questo browser non supporta la sintesi vocale: i pulsanti «Ascolta» non sono disponibili.</p>";return}
+  var l=Voice.list();
+  function opts(key){
+    var cur=Voice.over()[key]||"";
+    var h="<option value=''>Automatica</option>";
+    l.forEach(function(v){h+="<option value=\""+v.voiceURI+"\""+(v.voiceURI===cur?" selected":"")+">"+v.name+(Voice.score(v)>=30?" ★":"")+"</option>"});
+    return h;
+  }
+  var tip=Voice.best()>=30?"":"<p class='note' style='margin:8px 0 0'>Il tuo dispositivo ha solo voci di base, che suonano più robotiche. Su Edge scegli le voci con «Natural» (Elsa, Diego, Isabella). Su Mac puoi scaricare le versioni Premium o Enhanced da Impostazioni di Sistema → Accessibilità → Contenuto pronunciato → Voce di sistema → Gestisci voci.</p>";
+  box.innerHTML="<h3>Scegli le voci</h3><p class='note' style='margin:0'>Le voci con ★ sono quelle che il tuo dispositivo considera più naturali. Con «Automatica» scelgo io la migliore disponibile.</p><div class='vsel'><label>Voce di "+p.n.toLowerCase()+"<select id='vs-p'>"+opts(p.v)+"</select></label><label>Voce narrante (testi e schede)<select id='vs-n'>"+opts("narr")+"</select></label></div>"+tip;
+  $("#vs-p").addEventListener("change",function(){Voice.setOver(p.v,this.value)});
+  $("#vs-n").addEventListener("change",function(){Voice.setOver("narr",this.value)});
+}
+if(Voice.ok&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){var i=$$(".tab").map(function(t){return t.getAttribute("aria-selected")}).indexOf("true");if(i>=0)renderVoices(people[i])});
 showPerson(0);
 
 /* ---------- ECONOMIA ---------- */
