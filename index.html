@@ -131,6 +131,17 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.9rem}
 .hint{font-size:.85rem;color:var(--muted)}
 kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* popup luoghi */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,9,25,.78)}
+.modal.open{display:flex}
+.dlg{background:var(--night-2);border:1px solid var(--night-3);border-radius:14px;max-width:760px;width:100%;max-height:calc(100% - 8px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.dlg header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 0}
+.dlg .body{padding:12px 22px 6px}
+.dlg figure{margin:0 0 14px}
+.dlg figure img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:10px}
+.dlg figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+.dlg footer{display:flex;justify-content:space-between;gap:8px;padding:12px 22px 20px;flex-wrap:wrap}
+.xbtn{background:transparent;border:1px solid var(--muted);border-radius:8px;width:40px;height:40px;font-size:1.3rem;line-height:1;flex:none}
 </style>
 </head>
 <body>
@@ -195,8 +206,8 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <section id="mappa">
   <p class="kicker">1 · La città</p>
   <h2>Mappa interattiva di Ur</h2>
-  <p>Tocca i numeri sulla mappa per visitare cinque luoghi della città. È uno schema semplificato, pensato per capire come erano organizzati gli spazi: non è in scala e non è una ricostruzione esatta.</p>
-  <div class="grid">
+  <p>Tocca i numeri sulla mappa: ogni luogo si apre in una finestra con la sua scheda. È uno schema semplificato, pensato per capire come erano organizzati gli spazi: non è in scala e non è una ricostruzione esatta.</p>
+  <div style="margin-top:20px">
     <div>
       <div class="mapbox">
         <svg viewBox="0 0 800 480" role="group" aria-label="Schema semplificato della città di Ur">
@@ -239,28 +250,30 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
           <!-- porto e mercato -->
           <rect x="312" y="270" width="150" height="40" rx="8" fill="#4f86d6"/>
           <g fill="#8d6a3a"><rect x="316" y="250" width="26" height="14"/><rect x="350" y="250" width="26" height="14"/><rect x="384" y="250" width="26" height="14"/><rect x="418" y="250" width="26" height="14"/></g>
-          <!-- etichette -->
-          <g font-family="Source Sans 3,sans-serif" font-size="14" fill="#3b2713" font-weight="700">
-            <text x="132" y="104">Recinto sacro</text>
-            <text x="368" y="102">Palazzo e tombe reali</text>
-            <text x="508" y="122">Case</text>
-            <text x="320" y="338" fill="#fff">Porto sul canale</text>
-            <text x="30" y="468">Campi irrigati</text>
-            <text x="382" y="468">Campi irrigati</text>
-            <text x="684" y="80" fill="#fff" transform="rotate(90 684 80)" opacity="0">.</text>
+          <!-- etichette: testo con alone chiaro, posizionate fuori dai disegni -->
+          <g font-family="Source Sans 3,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#3b2713" stroke="#e6d3a3" stroke-width="5" paint-order="stroke" stroke-linejoin="round">
+            <text x="225" y="258">Recinto sacro e zigurat</text>
+            <text x="420" y="98">Palazzo e tombe reali</text>
+            <text x="568" y="118">Case</text>
+            <text x="190" y="372">Campi irrigati</text>
+            <text x="540" y="452">Campi irrigati</text>
+            <text x="86" y="40" font-size="13">Campi</text>
           </g>
-          <text x="728" y="240" fill="#fff" font-family="Source Sans 3,sans-serif" font-size="14" font-weight="700" transform="rotate(88 728 240)">Fiume Eufrate</text>
+          <g font-family="Source Sans 3,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff" stroke="#4f86d6" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+            <text x="412" y="295">Porto sul canale</text>
+            <text x="560" y="344" font-size="13">Canale</text>
+          </g>
+          <text x="732" y="240" fill="#fff" stroke="#4f86d6" stroke-width="4" paint-order="stroke" font-family="Source Sans 3,sans-serif" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(90 732 240)">Fiume Eufrate</text>
           <!-- hotspot -->
-          <g class="hot" id="h1" tabindex="0" role="button" aria-label="1 Lo zigurat e il recinto sacro" data-i="0"><circle cx="225" cy="190" r="15"/><text x="225" y="196">1</text></g>
+          <g class="hot" id="h1" tabindex="0" role="button" aria-label="1 Lo zigurat e il recinto sacro" data-i="0"><circle cx="225" cy="196" r="15"/><text x="225" y="202">1</text></g>
           <g class="hot" id="h2" tabindex="0" role="button" aria-label="2 Palazzo e tombe reali" data-i="1"><circle cx="420" cy="146" r="15"/><text x="420" y="152">2</text></g>
           <g class="hot" id="h3" tabindex="0" role="button" aria-label="3 Il quartiere delle case" data-i="2"><circle cx="566" cy="200" r="15"/><text x="566" y="206">3</text></g>
-          <g class="hot" id="h4" tabindex="0" role="button" aria-label="4 Il porto sul canale" data-i="3"><circle cx="388" cy="290" r="15"/><text x="388" y="296">4</text></g>
-          <g class="hot" id="h5" tabindex="0" role="button" aria-label="5 I campi irrigati" data-i="4"><circle cx="190" cy="424" r="15"/><text x="190" y="430">5</text></g>
+          <g class="hot" id="h4" tabindex="0" role="button" aria-label="4 Il porto sul canale" data-i="3"><circle cx="334" cy="290" r="15"/><text x="334" y="296">4</text></g>
+          <g class="hot" id="h5" tabindex="0" role="button" aria-label="5 I campi irrigati" data-i="4"><circle cx="190" cy="420" r="15"/><text x="190" y="426">5</text></g>
         </svg>
       </div>
       <div class="mapchips" id="chips" role="group" aria-label="Luoghi di Ur"></div>
     </div>
-    <div class="card" id="mappanel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -420,6 +433,13 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 </main>
 <footer><div class="wrap">Presentazione di storia · Ur e il suo zigurat</div></footer>
 
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <header><div><p class="kicker" id="mk" style="margin:0 0 4px"></p><h3 id="mt" style="font-size:1.6rem;color:var(--ochre)"></h3></div><button class="xbtn" id="mx" type="button" aria-label="Chiudi">×</button></header>
+    <div class="body" id="mb"></div>
+    <footer><button class="btn ghost" id="mprev" type="button">Luogo precedente</button><button class="btn" id="mnext" type="button">Luogo successivo</button></footer>
+  </div>
+</div>
 <script>
 (function(){
 "use strict";
@@ -434,23 +454,59 @@ var places=[
  {t:"Il porto sul canale",p:["Ur sorgeva vicino all'Eufrate e a una rete di canali. Le barche portavano e portavano via merci, perché i trasporti per acqua erano molto più comodi di quelli via terra.","Il porto era anche un luogo di scambi con città lontane."],q:"Che cosa mancava nella pianura mesopotamica e doveva arrivare da fuori?"},
  {t:"I campi irrigati",p:["Fuori dalle mura c'erano i campi, coltivati soprattutto a orzo e irrigati con i canali. In Mesopotamia l'agricoltura produceva un surplus, cioè più di quanto serviva ai contadini.","Quel surplus manteneva sacerdoti, scribi, artigiani e operai: senza di esso le città non avrebbero potuto crescere."],q:"Perché il canale è importante quanto il campo?"}
 ];
-var cur=0;
-function showPlace(i){
-  cur=i;var d=places[i];
-  $("#mappanel").innerHTML="<p class='kicker'>Luogo "+(i+1)+" di 5</p><h3>"+d.t+"</h3>"+d.p.map(function(x){return "<p>"+x+"</p>"}).join("")+"<div class='ask'><b>Domanda per la classe:</b> "+d.q+"</div>";
+var cur=0,lastFocus=null;
+/* Foto reali: inserire qui, per ogni luogo, un oggetto {src:"data:image/jpeg;base64,...",alt:"...",credit:"Autore, licenza, fonte"}. Con null la scheda mostra solo il testo. */
+var PHOTOS=[null,null,null,null,null];
+function markPlace(i){
   $$(".hot").forEach(function(h,k){h.classList.toggle("on",k===i)});
   $$(".chip").forEach(function(c,k){c.setAttribute("aria-pressed",k===i?"true":"false")});
 }
+function fillPlace(i){
+  cur=i;var d=places[i],ph=PHOTOS[i];
+  $("#mk").textContent="Luogo "+(i+1)+" di "+places.length;
+  $("#mt").textContent=d.t;
+  var fig=ph?"<figure><img src='"+ph.src+"' alt='"+ph.alt+"'><figcaption>"+ph.credit+"</figcaption></figure>":"";
+  $("#mb").innerHTML=fig+d.p.map(function(x){return "<p>"+x+"</p>"}).join("")+"<div class='ask'><b>Domanda per la classe:</b> "+d.q+"</div>";
+  $("#mprev").disabled=i===0;$("#mnext").disabled=i===places.length-1;
+  $("#modal .dlg").scrollTop=0;
+  markPlace(i);
+}
+function openPlace(i){
+  var m=$("#modal");
+  if(!m.classList.contains("open"))lastFocus=document.activeElement;
+  fillPlace(i);
+  m.classList.add("open");m.setAttribute("aria-hidden","false");
+  $("#mx").focus();
+}
+function closePlace(){
+  var m=$("#modal");m.classList.remove("open");m.setAttribute("aria-hidden","true");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$("#mx").addEventListener("click",closePlace);
+$("#modal").addEventListener("click",function(e){if(e.target===this)closePlace()});
+$("#mprev").addEventListener("click",function(){if(cur>0)fillPlace(cur-1)});
+$("#mnext").addEventListener("click",function(){if(cur<places.length-1)fillPlace(cur+1)});
+document.addEventListener("keydown",function(e){
+  if(!$("#modal").classList.contains("open"))return;
+  if(e.key==="Escape"){e.stopPropagation();closePlace()}
+  else if(e.key==="ArrowRight"&&cur<places.length-1){e.stopPropagation();fillPlace(cur+1)}
+  else if(e.key==="ArrowLeft"&&cur>0){e.stopPropagation();fillPlace(cur-1)}
+  else if(e.key==="Tab"){
+    var f=$$("#modal button:not(:disabled)");var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+},true);
 places.forEach(function(d,i){
   var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=(i+1)+" · "+d.t;
-  b.addEventListener("click",function(){showPlace(i)});$("#chips").appendChild(b);
+  b.addEventListener("click",function(){openPlace(i)});$("#chips").appendChild(b);
 });
 $$(".hot").forEach(function(h){
   var i=+h.getAttribute("data-i");
-  h.addEventListener("click",function(){showPlace(i)});
-  h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();showPlace(i)}});
+  h.addEventListener("click",function(){openPlace(i)});
+  h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openPlace(i)}});
 });
-showPlace(0);
+markPlace(0);
 
 /* ---------- ZIGURAT ---------- */
 var zs=[
