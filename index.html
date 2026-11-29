@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ur, città del dio Luna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Cuneiform&display=swap" rel="stylesheet">
+<style>
+/* Layout: pagina a scorrimento con sezioni numerate; notte lapislazzuli (il dio Luna Nanna), sabbia e ocra come colori dell'argilla. */
+:root{
+  --night:#0d1633;
+  --night-2:#16224a;
+  --night-3:#223272;
+  --sand:#efe3c4;
+  --muted:#b9c2de;
+  --ochre:#e0ac48;
+  --clay:#c4693d;
+  --water:#4f86d6;
+  --font-display:"Marcellus","Palatino Linotype",Georgia,serif;
+  --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--sand);font:400 1.0625rem/1.6 var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--ochre)}
+h3{font-size:1.25rem;color:var(--sand)}
+p{margin:0 0 .8em;max-width:65ch}
+a{color:var(--ochre)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ochre);z-index:30}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(13,22,51,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--night-3)}
+nav.top ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1080px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+nav.top a{display:block;padding:12px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+nav.top a:hover{color:var(--sand)}
+nav.top a.here{color:var(--ochre);box-shadow:inset 0 -3px 0 var(--ochre)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+section{padding:56px 0 24px;scroll-margin-top:44px}
+.kicker{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.lead{font-size:1.15rem;color:var(--sand)}
+.hero{padding:32px 0 8px}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);color:var(--sand)}
+.hero h1 span{color:var(--ochre)}
+.hero svg{width:100%;height:auto;display:block;border-radius:12px;margin:20px 0}
+.question{border-left:4px solid var(--ochre);padding:6px 0 6px 16px;font-family:var(--font-display);font-size:1.35rem;margin:16px 0}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;margin-top:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--night-2);border:1px solid var(--night-3);border-radius:12px;padding:20px}
+.card h3{margin-bottom:8px}
+.note{font-size:.9rem;color:var(--muted)}
+.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:18px 0}
+.fact{background:var(--night-2);border:1px solid var(--night-3);border-radius:10px;padding:14px}
+.fact b{display:block;font:400 1.7rem/1.1 var(--font-display);color:var(--ochre);font-variant-numeric:tabular-nums}
+.fact span{font-size:.92rem;color:var(--muted)}
+/* mappa */
+.mapbox{border-radius:12px;overflow:hidden;border:1px solid var(--night-3);background:#e6d3a3}
+.mapbox svg{display:block;width:100%;height:auto}
+.hot{cursor:pointer}
+.hot circle{fill:var(--night);stroke:var(--ochre);stroke-width:3;transition:fill .2s}
+.hot text{fill:var(--ochre);font:700 16px var(--font-body);text-anchor:middle;pointer-events:none}
+.hot.on circle,.hot:hover circle{fill:var(--clay)}
+.hot.on text,.hot:hover text{fill:#fff}
+.hot:focus-visible{outline:none}
+.hot:focus-visible circle{stroke:#fff;stroke-width:4}
+.mapchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--night-2);border:1px solid var(--night-3);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--ochre);color:var(--night);border-color:var(--ochre)}
+/* zigurat */
+.zigsvg{background:linear-gradient(#1b2b66,#3a4f8f 70%,#8a6a3c 70.1%);border-radius:12px;width:100%;height:auto;display:block}
+.zigsvg *{transition:opacity .5s}
+.range{width:100%;accent-color:var(--ochre);margin:10px 0 2px}
+.steps{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);gap:4px}
+.calc{display:grid;gap:12px;margin-top:10px}
+.calc label{display:flex;justify-content:space-between;font-weight:600;gap:12px}
+.calc output{color:var(--ochre);font-variant-numeric:tabular-nums}
+.result{font:400 1.5rem/1.2 var(--font-display);color:var(--ochre);font-variant-numeric:tabular-nums}
+/* personaggi */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{background:var(--night-2);border:1px solid var(--night-3);border-radius:8px;padding:10px 16px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--ochre);color:var(--night);border-color:var(--ochre)}
+.person{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:720px){.person{grid-template-columns:minmax(0,1fr)}}
+.person ul{padding-left:1.1em;margin:0}
+.person li{margin-bottom:.5em}
+.ask{background:var(--night-3);border-radius:10px;padding:12px 14px;margin-top:12px}
+/* economia */
+.flow{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 14px;counter-reset:f}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+.node{position:relative;text-align:left;background:var(--night-2);border:2px solid var(--night-3);border-radius:12px;padding:14px;opacity:.6;transition:opacity .3s,border-color .3s}
+.node .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--night-3);font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.node b{display:block;font:400 1.1rem var(--font-display)}
+.node.on{opacity:1;border-color:var(--ochre)}
+.node.on .n{background:var(--ochre);color:var(--night)}
+.flowtext{min-height:5.5em}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--ochre);color:var(--night);border:0;border-radius:8px;padding:10px 18px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--sand);border:1px solid var(--muted)}
+.btn:disabled{opacity:.4;cursor:default}
+/* scrittura */
+.tablet{background:linear-gradient(160deg,#c9a46a,#a97f48);border-radius:14px;padding:16px;min-height:96px;box-shadow:inset 0 0 24px rgba(60,35,10,.5);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tablet svg{width:52px;height:52px}
+.tablet polygon{fill:#5a3a1a;stroke:#e9cf9a;stroke-width:.8}
+.tablet .gap{width:26px}
+.nameinput{width:100%;font:inherit;font-size:1.2rem;padding:12px 14px;border-radius:8px;border:2px solid var(--night-3);background:var(--night);color:var(--sand);margin:8px 0 14px}
+.signs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:14px 0}
+.sign{background:var(--night-2);border:1px solid var(--night-3);border-radius:10px;padding:12px;text-align:center}
+.sign .g{font:400 3rem/1.2 "Noto Sans Cuneiform",var(--font-body);color:var(--ochre)}
+.sign small{display:block;color:var(--muted);font-size:.85rem}
+.evo{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+@media(max-width:640px){.evo{grid-template-columns:minmax(0,1fr)}}
+.evo .card svg{width:100%;height:92px;display:block;margin-bottom:8px}
+.evo .card{padding:14px}
+/* quiz */
+.q{font:400 1.35rem/1.3 var(--font-display);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--night);border:2px solid var(--night-3);border-radius:10px;padding:12px 14px}
+.opt:hover:not(:disabled){border-color:var(--ochre)}
+.opt.ok{border-color:#6fcf97;background:#14382a}
+.opt.no{border-color:#eb7a7a;background:#4a1d26}
+.fb{margin-top:14px;min-height:3em}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.score{font:400 3rem/1 var(--font-display);color:var(--ochre)}
+.src{padding-left:1.2em}
+.src li{margin-bottom:.4em;max-width:80ch}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.9rem}
+.hint{font-size:.85rem;color:var(--muted)}
+kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="top" aria-label="Sezioni">
+  <ul>
+    <li><a href="#inizio">Inizio</a></li>
+    <li><a href="#mappa">Mappa di Ur</a></li>
+    <li><a href="#zigurat">Lo zigurat</a></li>
+    <li><a href="#vita">Vita a Ur</a></li>
+    <li><a href="#economia">Economia</a></li>
+    <li><a href="#scrittura">Scrittura</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#fonti">Fonti</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<!-- INIZIO -->
+<section id="inizio" class="hero">
+  <p class="kicker">Storia · Prima liceo · Mesopotamia</p>
+  <h1>Ur, la città del <span>dio Luna</span></h1>
+  <svg viewBox="0 0 800 300" role="img" aria-label="Lo zigurat di Ur sotto la luna, in una pianura senza montagne">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset=".7" stop-color="#2b3f86"/><stop offset="1" stop-color="#6b5a8a"/></linearGradient>
+    </defs>
+    <rect width="800" height="300" fill="url(#sky)"/>
+    <g fill="#f4ecd0" opacity=".85">
+      <circle cx="60" cy="40" r="1.6"/><circle cx="150" cy="90" r="1.2"/><circle cx="240" cy="30" r="1.8"/><circle cx="330" cy="70" r="1.2"/><circle cx="520" cy="35" r="1.5"/><circle cx="610" cy="95" r="1.2"/><circle cx="700" cy="50" r="1.8"/><circle cx="770" cy="110" r="1.2"/><circle cx="90" cy="130" r="1.2"/><circle cx="470" cy="110" r="1.4"/>
+    </g>
+    <circle cx="600" cy="80" r="34" fill="#f2e6b8"/>
+    <circle cx="614" cy="72" r="30" fill="#1d2d6b"/>
+    <rect y="236" width="800" height="64" fill="#7a5c33"/>
+    <rect y="236" width="800" height="4" fill="#9b7845"/>
+    <g fill="#241b12">
+      <polygon points="150,236 250,236 250,212 150,212" opacity="0"/>
+      <rect x="230" y="206" width="340" height="30"/>
+      <rect x="275" y="170" width="250" height="36"/>
+      <rect x="320" y="140" width="160" height="30"/>
+      <rect x="360" y="112" width="80" height="28"/>
+      <polygon points="372,236 428,236 418,206 382,206"/>
+      <polygon points="260,236 300,236 388,206 372,206" opacity=".9"/>
+      <polygon points="540,236 500,236 412,206 428,206" opacity=".9"/>
+    </g>
+    <rect x="392" y="118" width="16" height="22" fill="#e0ac48" opacity=".9"/>
+    <g fill="#241b12"><rect x="40" y="214" width="40" height="22"/><rect x="92" y="222" width="30" height="14"/><rect x="660" y="218" width="50" height="18"/><rect x="722" y="224" width="36" height="12"/></g>
+  </svg>
+  <p class="lead">Intorno al 2100 a.C., nel sud della Mesopotamia, un re fa costruire una montagna artificiale al centro della sua città. Questa pagina ti porta dentro Ur: la mappa, lo zigurat, le persone che ci vivevano e la scrittura con cui tenevano i conti.</p>
+  <div class="question">Perché costruire una montagna in una pianura dove non ci sono montagne?</div>
+  <p class="hint">Scorri la pagina oppure usa le frecce <kbd>←</kbd> <kbd>→</kbd> della tastiera per passare da una sezione all'altra.</p>
+  <div class="facts">
+    <div class="fact"><b>≈ 2100 a.C.</b><span>inizio dei lavori sotto il re Ur-Nammu</span></div>
+    <div class="fact"><b>Ur III</b><span>la terza dinastia di Ur (2110–2003 a.C. circa)</span></div>
+    <div class="fact"><b>Nanna</b><span>il dio Luna, protettore della città</span></div>
+    <div class="fact"><b>Iraq</b><span>oggi Tell el-Muqayyar, vicino a Nasiriyya</span></div>
+  </div>
+</section>
+
+<!-- MAPPA -->
+<section id="mappa">
+  <p class="kicker">1 · La città</p>
+  <h2>Mappa interattiva di Ur</h2>
+  <p>Tocca i numeri sulla mappa per visitare cinque luoghi della città. È uno schema semplificato, pensato per capire come erano organizzati gli spazi: non è in scala e non è una ricostruzione esatta.</p>
+  <div class="grid">
+    <div>
+      <div class="mapbox">
+        <svg viewBox="0 0 800 480" role="group" aria-label="Schema semplificato della città di Ur">
+          <rect width="800" height="480" fill="#e6d3a3"/>
+          <!-- campi -->
+          <g fill="#a9b068" opacity=".9">
+            <polygon points="0,372 330,352 330,480 0,480"/>
+            <polygon points="360,372 700,350 700,480 360,480"/>
+            <polygon points="0,0 70,0 60,150 0,170"/>
+          </g>
+          <g stroke="#8d9553" stroke-width="2" opacity=".8">
+            <path d="M20,395H320M20,420H320M20,445H320M380,392H690M380,418H690M380,444H690"/>
+          </g>
+          <!-- fiume e canali -->
+          <path d="M770,0 C730,150 790,300 740,480" fill="none" stroke="#4f86d6" stroke-width="26" stroke-linecap="round"/>
+          <path d="M752,318 C660,330 540,326 412,306" fill="none" stroke="#4f86d6" stroke-width="9"/>
+          <path d="M360,330 C300,345 200,350 0,352" fill="none" stroke="#4f86d6" stroke-width="6"/>
+          <!-- mura e città -->
+          <path d="M100,100 C200,30 560,24 690,100 C760,190 690,300 560,318 C400,336 200,330 110,280 C50,230 50,150 100,100Z" fill="#d7bd84" stroke="#6b4a24" stroke-width="8" stroke-linejoin="round"/>
+          <!-- recinto sacro e zigurat -->
+          <rect x="120" y="86" width="210" height="150" rx="6" fill="#c9a35f" stroke="#6b4a24" stroke-width="3" stroke-dasharray="8 5"/>
+          <g stroke="#3b2713" stroke-width="2">
+            <rect x="148" y="162" width="154" height="46" fill="#a8582f"/>
+            <rect x="170" y="130" width="110" height="32" fill="#b8643c"/>
+            <rect x="196" y="106" width="58" height="24" fill="#c4693d"/>
+            <rect x="214" y="92" width="22" height="14" fill="#e0ac48"/>
+            <polygon points="210,208 240,208 232,162 218,162" fill="#e3c58a"/>
+          </g>
+          <rect x="140" y="214" width="40" height="14" fill="#8d6a3a"/><rect x="262" y="214" width="50" height="14" fill="#8d6a3a"/>
+          <!-- palazzo e mausolei -->
+          <rect x="360" y="108" width="120" height="76" rx="4" fill="#b7794a" stroke="#3b2713" stroke-width="2"/>
+          <g fill="#8c5a33"><rect x="372" y="120" width="30" height="22"/><rect x="418" y="120" width="50" height="22"/><rect x="372" y="152" width="96" height="22"/></g>
+          <!-- case -->
+          <g fill="#b99a62" stroke="#6b4a24" stroke-width="1.5">
+            <rect x="500" y="130" width="40" height="34"/><rect x="548" y="130" width="40" height="34"/><rect x="596" y="140" width="40" height="34"/>
+            <rect x="496" y="176" width="40" height="34"/><rect x="544" y="178" width="40" height="34"/><rect x="592" y="184" width="40" height="34"/>
+            <rect x="500" y="224" width="40" height="34"/><rect x="548" y="226" width="40" height="34"/><rect x="596" y="230" width="40" height="34"/>
+            <rect x="420" y="214" width="42" height="34"/><rect x="372" y="206" width="38" height="32"/>
+          </g>
+          <!-- porto e mercato -->
+          <rect x="312" y="270" width="150" height="40" rx="8" fill="#4f86d6"/>
+          <g fill="#8d6a3a"><rect x="316" y="250" width="26" height="14"/><rect x="350" y="250" width="26" height="14"/><rect x="384" y="250" width="26" height="14"/><rect x="418" y="250" width="26" height="14"/></g>
+          <!-- etichette -->
+          <g font-family="Source Sans 3,sans-serif" font-size="14" fill="#3b2713" font-weight="700">
+            <text x="132" y="104">Recinto sacro</text>
+            <text x="368" y="102">Palazzo e tombe reali</text>
+            <text x="508" y="122">Case</text>
+            <text x="320" y="338" fill="#fff">Porto sul canale</text>
+            <text x="30" y="468">Campi irrigati</text>
+            <text x="382" y="468">Campi irrigati</text>
+            <text x="684" y="80" fill="#fff" transform="rotate(90 684 80)" opacity="0">.</text>
+          </g>
+          <text x="728" y="240" fill="#fff" font-family="Source Sans 3,sans-serif" font-size="14" font-weight="700" transform="rotate(88 728 240)">Fiume Eufrate</text>
+          <!-- hotspot -->
+          <g class="hot" id="h1" tabindex="0" role="button" aria-label="1 Lo zigurat e il recinto sacro" data-i="0"><circle cx="225" cy="190" r="15"/><text x="225" y="196">1</text></g>
+          <g class="hot" id="h2" tabindex="0" role="button" aria-label="2 Palazzo e tombe reali" data-i="1"><circle cx="420" cy="146" r="15"/><text x="420" y="152">2</text></g>
+          <g class="hot" id="h3" tabindex="0" role="button" aria-label="3 Il quartiere delle case" data-i="2"><circle cx="566" cy="200" r="15"/><text x="566" y="206">3</text></g>
+          <g class="hot" id="h4" tabindex="0" role="button" aria-label="4 Il porto sul canale" data-i="3"><circle cx="388" cy="290" r="15"/><text x="388" y="296">4</text></g>
+          <g class="hot" id="h5" tabindex="0" role="button" aria-label="5 I campi irrigati" data-i="4"><circle cx="190" cy="424" r="15"/><text x="190" y="430">5</text></g>
+        </svg>
+      </div>
+      <div class="mapchips" id="chips" role="group" aria-label="Luoghi di Ur"></div>
+    </div>
+    <div class="card" id="mappanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ZIGURAT -->
+<section id="zigurat">
+  <p class="kicker">2 · Il monumento</p>
+  <h2>Lo zigurat di Ur da vicino</h2>
+  <p>Lo zigurat è una torre a terrazze sulla cui cima sorgeva il tempio del dio. Quello di Ur ha un nome sumerico, <i>Etemenniguru</i>, e fu iniziato dal re Ur-Nammu. Muovi il cursore per costruirlo passo dopo passo.</p>
+  <div class="grid">
+    <div>
+      <svg class="zigsvg" viewBox="0 0 600 320" role="img" aria-label="Lo zigurat di Ur costruito per fasi">
+        <circle cx="520" cy="56" r="22" fill="#f2e6b8"/><circle cx="530" cy="50" r="19" fill="#27397d"/>
+        <rect x="0" y="280" width="600" height="40" fill="#8a6a3c"/>
+        <g id="z1"><rect x="60" y="268" width="480" height="12" fill="#5d4527"/></g>
+        <g id="z2"><rect x="80" y="200" width="440" height="68" fill="#a07b45"/><rect x="150" y="140" width="300" height="60" fill="#a07b45"/><rect x="210" y="100" width="180" height="40" fill="#a07b45"/></g>
+        <g id="z3">
+          <rect x="80" y="200" width="440" height="68" fill="#c0693a"/>
+          <g stroke="#2a1a0c" stroke-width="2" opacity=".55"><path d="M80 223H520M80 246H520"/></g>
+          <polygon points="262,268 338,268 322,200 278,200" fill="#e3c58a" stroke="#6b4a24" stroke-width="2"/>
+          <polygon points="120,268 164,268 282,200 270,200" fill="#e3c58a" stroke="#6b4a24" stroke-width="2"/>
+          <polygon points="480,268 436,268 318,200 330,200" fill="#e3c58a" stroke="#6b4a24" stroke-width="2"/>
+        </g>
+        <g id="z4">
+          <rect x="150" y="140" width="300" height="60" fill="#c0693a"/><rect x="210" y="100" width="180" height="40" fill="#c8733f"/>
+          <g stroke="#2a1a0c" stroke-width="2" opacity=".55"><path d="M150 160H450M150 180H450M210 118H390"/></g>
+        </g>
+        <g id="z5">
+          <rect x="258" y="60" width="84" height="40" fill="#e0ac48" stroke="#6b4a24" stroke-width="2"/>
+          <rect x="290" y="72" width="20" height="28" fill="#4a2e12"/>
+          <path d="M270 54 Q300 30 330 54" fill="none" stroke="#e0ac48" stroke-width="4"/>
+        </g>
+      </svg>
+      <input id="zslider" class="range" type="range" min="0" max="5" step="1" value="5" aria-label="Fase di costruzione dello zigurat">
+      <div class="steps" aria-hidden="true"><span>Vuoto</span><span>Base</span><span>Nucleo</span><span>Rivestimento</span><span>Terrazze</span><span>Tempio</span></div>
+      <div class="card" style="margin-top:14px"><h3 id="zt">Il tempio in cima</h3><p id="zd" aria-live="polite" style="margin:0"></p></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Quanto ci voleva a posare i mattoni?</h3>
+        <p class="note">Si stima che la sola parte bassa, sotto la prima terrazza, avesse richiesto circa 720.000 mattoni cotti. Scegli tu le ipotesi.</p>
+        <div class="calc">
+          <label for="cw">Operai che posano mattoni <output id="cwo">300</output></label>
+          <input id="cw" class="range" type="range" min="50" max="2000" step="50" value="300">
+          <label for="cb">Mattoni posati da ciascuno al giorno <output id="cbo">20</output></label>
+          <input id="cb" class="range" type="range" min="5" max="100" step="5" value="20">
+          <div class="result" id="cres"></div>
+          <p class="note" style="margin:0">Il calcolo conta solo la posa dei mattoni cotti. Restano fuori fabbricare e cuocere i mattoni, trasportarli e costruire il nucleo di mattoni crudi: per questo l'opera richiedeva molti anni e un'organizzazione statale.</p>
+        </div>
+      </div>
+      <div class="facts" style="grid-template-columns:1fr 1fr">
+        <div class="fact"><b>≈ 64 × 46 m</b><span>base del monumento</span></div>
+        <div class="fact"><b>21–30 m</b><span>altezza originaria stimata</span></div>
+        <div class="fact"><b>29 × 29 × 7 cm</b><span>misure di un mattone cotto</span></div>
+        <div class="fact"><b>fino a 15 kg</b><span>peso di un mattone cotto</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Come era fatto</h3>
+    <p>Il nucleo era di mattoni crudi, fatti di fango e canne e asciugati al sole. Il rivestimento esterno era di mattoni cotti uniti con il bitume, una specie di catrame naturale che rende impermeabile. Tra gli strati correvano stuoie di canne e c'erano piccoli fori per far uscire l'acqua piovana. Tre grandi scalinate salivano alla prima terrazza. Gli archeologi l'hanno scavato negli anni Venti del Novecento, con la guida di Leonard Woolley.</p>
+    <p class="note" style="margin:0">Quello che si vede oggi è in parte ricostruito: il monumento fu restaurato già in antichità e di nuovo negli anni Ottanta del Novecento.</p>
+  </div>
+</section>
+
+<!-- VITA -->
+<section id="vita">
+  <p class="kicker">3 · Le persone</p>
+  <h2>Una giornata a Ur</h2>
+  <p>Scegli un personaggio. Sono figure tipiche della società di Ur; le loro giornate sono ricostruzioni didattiche, costruite a partire da ciò che gli studiosi sanno sul lavoro e sull'amministrazione di quel periodo.</p>
+  <div class="tabs" role="tablist" aria-label="Personaggi" id="tabs"></div>
+  <div class="card person" id="person" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<!-- ECONOMIA -->
+<section id="economia">
+  <p class="kicker">4 · Il tempio al lavoro</p>
+  <h2>Dove finiva il raccolto</h2>
+  <p>Lo zigurat non era solo un luogo di preghiera. Il tempio che vi sorgeva faceva parte di un complesso che aiutava a gestire l'economia della città. Nel periodo di Ur III gli studiosi parlano di un'economia fortemente centralizzata e redistributiva: parte della produzione veniva raccolta, registrata e poi ridistribuita. Segui i quattro passaggi.</p>
+  <div class="flow" id="flow"></div>
+  <div class="card flowtext" id="flowtext" aria-live="polite"></div>
+  <div class="btnrow" style="margin-top:12px">
+    <button class="btn ghost" id="fprev">Indietro</button>
+    <button class="btn" id="fnext">Avanti</button>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>≈ 120.000</b><span>tavolette amministrative di Ur III conservate nel mondo</span></div>
+    <div class="fact"><b>758</b><span>collezioni in 40 paesi che le custodiscono</span></div>
+  </div>
+</section>
+
+<!-- SCRITTURA -->
+<section id="scrittura">
+  <p class="kicker">5 · La scrittura</p>
+  <h2>Laboratorio di cuneiforme</h2>
+  <p>Per tenere i conti serviva scrivere. La scrittura nasce in Mesopotamia alla fine del IV millennio a.C., tra le prime città come Uruk, proprio per registrare beni e razioni. Si premeva una cannuccia o uno stilo su una tavoletta di argilla umida. I segni a forma di chiodo o di cuneo (in latino <i>cuneus</i>) hanno dato il nome <i>cuneiforme</i>.</p>
+  <div class="evo" aria-label="Come cambiano i segni">
+    <div class="card">
+      <svg viewBox="0 0 160 92" role="img" aria-label="Disegno di una spiga">
+        <g stroke="#e0ac48" stroke-width="3" stroke-linecap="round" fill="none"><path d="M80 86V10"/><path d="M80 24L62 12M80 24L98 12M80 40L60 28M80 40L100 28M80 56L62 44M80 56L98 44"/></g>
+      </svg>
+      <h3>Un disegno</h3><p class="note" style="margin:0">All'inizio si disegnano gli oggetti, come una spiga d'orzo. Schema esemplificativo.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 160 92" role="img" aria-label="Disegno semplificato in linee">
+        <g stroke="#e0ac48" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 46H140"/><path d="M50 46L40 30M50 46L40 62M80 46L70 30M80 46L70 62M110 46L100 30M110 46L100 62"/></g>
+      </svg>
+      <h3>Linee semplici</h3><p class="note" style="margin:0">Il disegno si semplifica, perché sull'argilla è più rapido fare tratti brevi.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 160 92" role="img" aria-label="Segni formati da cunei">
+        <g fill="#e0ac48"><polygon points="18,38 18,50 62,44"/><polygon points="18,58 18,70 62,64"/><polygon points="78,18 90,18 84,70"/><polygon points="104,26 112,18 134,62 126,66"/></g>
+      </svg>
+      <h3>Cunei</h3><p class="note" style="margin:0">Il tratto diventa un cuneo: da qui la scrittura cuneiforme, usata per migliaia di anni.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Scrivi il tuo nome</h3>
+    <p class="note">Questa è una versione stilizzata: a ogni lettera corrisponde un disegno di cunei, per giocare con l'aspetto della scrittura. Il cuneiforme vero era diverso, perché i segni di solito rappresentavano parole o sillabe, non lettere.</p>
+    <label for="nm" class="note">Il tuo nome (massimo 14 lettere)</label>
+    <input id="nm" class="nameinput" type="text" maxlength="14" value="Michele" autocomplete="off">
+    <div class="tablet" id="tablet" aria-live="polite"></div>
+  </div>
+  <h3 style="margin-top:28px">Alcuni segni veri</h3>
+  <p class="note">Segni sumerici autentici con il loro significato. Se non vedi i segni, il tuo dispositivo non ha ancora caricato il carattere cuneiforme.</p>
+  <div class="signs">
+    <div class="sign"><div class="g">&#x1202D;</div><b>dio, cielo</b><small>AN / DINGIR</small></div>
+    <div class="sign"><div class="g">&#x12217;</div><b>re</b><small>LUGAL</small></div>
+    <div class="sign"><div class="g">&#x1208D;</div><b>casa, tempio</b><small>E₂</small></div>
+    <div class="sign"><div class="g">&#x121A0;</div><b>terra, luogo</b><small>KI</small></div>
+    <div class="sign"><div class="g">&#x12313;</div><b>giorno, sole</b><small>UD</small></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <p class="kicker">6 · Verifica</p>
+  <h2>Quanto hai imparato?</h2>
+  <div class="card" id="quizbox" aria-live="polite"></div>
+</section>
+
+<!-- FONTI -->
+<section id="fonti">
+  <p class="kicker">Fonti</p>
+  <h2>Dove ho preso le informazioni</h2>
+  <ol class="src">
+    <li><a href="https://www.britannica.com/topic/ziggurat-at-Ur">Encyclopaedia Britannica, «ziggurat at Ur»</a>: materiali, rivestimento, fori di drenaggio.</li>
+    <li><a href="https://smarthistory.org/?p=1038">Smarthistory, «The Great Ziggurat of Ur»</a>: dimensioni dei mattoni, 720.000 mattoni cotti, restauri.</li>
+    <li><a href="https://courses.lumenlearning.com/suny-arthistory1/chapter/ziggurat-of-ur/">Lumen Learning, «Ziggurat of Ur»</a>: scavi di Woolley, tre scalinate, funzione del complesso.</li>
+    <li><a href="https://www.wikipedia.org/wiki/Ziggurat_of_Ur">Wikipedia, «Ziggurat of Ur»</a>: nome Etemenniguru, dimensioni, cronologia.</li>
+    <li><a href="https://www.metmuseum.org/essays/the-origins-of-writing">The Metropolitan Museum of Art, «The Origins of Writing»</a>: Uruk, argilla, stilo, origine del nome cuneiforme.</li>
+    <li><a href="https://journals.openedition.org/comptabilites/1980">Molina, «Archives and Bookkeeping in Southern Mesopotamia during the Ur III period»</a>: periodo Ur III e tavolette amministrative.</li>
+    <li><a href="https://cdli.mpiwg-berlin.mpg.de/articles/cdlp/7.0.pdf">Cuneiform Digital Library Preprints n. 7</a>: economia redistributiva di Ur III.</li>
+  </ol>
+  <p class="note">La mappa, i personaggi e gli schemi disegnati sono ricostruzioni semplificate fatte per questa presentazione. Le cifre sono stime e possono variare da una fonte all'altra.</p>
+</section>
+
+</main>
+<footer><div class="wrap">Presentazione di storia · Ur e il suo zigurat</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- MAPPA ---------- */
+var places=[
+ {t:"Lo zigurat e il recinto sacro",p:["Al centro del recinto sacro sorge lo zigurat, dedicato a Nanna, il dio Luna e protettore di Ur. In cima c'era il tempio vero e proprio.","Il complesso del tempio era anche un centro amministrativo: qui si portava parte dei raccolti e qui lavoravano gli scribi."],q:"Perché il tempio è al centro della città e non in periferia?"},
+ {t:"Il palazzo e le tombe reali",p:["Accanto al recinto sacro si trovavano gli edifici del potere. Del periodo di Ur III si conservano bene, oltre allo zigurat, il palazzo di Ur-Nammu (chiamato E-hursag) e le tombe dei sovrani.","Il re governava con l'aiuto di funzionari e scribi, e si presentava come scelto dagli dèi."],q:"Che cosa dice la vicinanza tra palazzo e tempio sul potere del re?"},
+ {t:"Il quartiere delle case",p:["Le persone comuni vivevano in case di mattoni crudi, strette tra vicoli. Le case note dagli scavi di Ur, di un periodo poco più tardo, avevano le stanze disposte intorno a un cortile centrale.","Qui abitavano artigiani, famiglie di contadini e funzionari di rango più basso."],q:"Perché secondo te si usava il mattone crudo e non la pietra?"},
+ {t:"Il porto sul canale",p:["Ur sorgeva vicino all'Eufrate e a una rete di canali. Le barche portavano e portavano via merci, perché i trasporti per acqua erano molto più comodi di quelli via terra.","Il porto era anche un luogo di scambi con città lontane."],q:"Che cosa mancava nella pianura mesopotamica e doveva arrivare da fuori?"},
+ {t:"I campi irrigati",p:["Fuori dalle mura c'erano i campi, coltivati soprattutto a orzo e irrigati con i canali. In Mesopotamia l'agricoltura produceva un surplus, cioè più di quanto serviva ai contadini.","Quel surplus manteneva sacerdoti, scribi, artigiani e operai: senza di esso le città non avrebbero potuto crescere."],q:"Perché il canale è importante quanto il campo?"}
+];
+var cur=0;
+function showPlace(i){
+  cur=i;var d=places[i];
+  $("#mappanel").innerHTML="<p class='kicker'>Luogo "+(i+1)+" di 5</p><h3>"+d.t+"</h3>"+d.p.map(function(x){return "<p>"+x+"</p>"}).join("")+"<div class='ask'><b>Domanda per la classe:</b> "+d.q+"</div>";
+  $$(".hot").forEach(function(h,k){h.classList.toggle("on",k===i)});
+  $$(".chip").forEach(function(c,k){c.setAttribute("aria-pressed",k===i?"true":"false")});
+}
+places.forEach(function(d,i){
+  var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=(i+1)+" · "+d.t;
+  b.addEventListener("click",function(){showPlace(i)});$("#chips").appendChild(b);
+});
+$$(".hot").forEach(function(h){
+  var i=+h.getAttribute("data-i");
+  h.addEventListener("click",function(){showPlace(i)});
+  h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();showPlace(i)}});
+});
+showPlace(0);
+
+/* ---------- ZIGURAT ---------- */
+var zs=[
+ ["Il terreno","Prima dei lavori c'è solo la pianura. Per vedere lo zigurat da lontano, bisogna alzarlo: è questo il suo scopo."],
+ ["La base","Si prepara una piattaforma solida. Ur è in una pianura alluvionale, quindi il terreno va reso stabile prima di costruire in alto."],
+ ["Il nucleo di mattoni crudi","Il corpo dell'edificio è di mattoni crudi, fatti di fango e canne e asciugati al sole. Sono economici e se ne possono produrre moltissimi."],
+ ["Il rivestimento di mattoni cotti","Fuori si applica un rivestimento di mattoni cotti uniti con il bitume. Protegge il nucleo dalla pioggia e dall'umidità. Si stima circa 720.000 mattoni solo per la parte bassa."],
+ ["Le terrazze","Sopra la prima terrazza ne vengono costruite altre, sempre più piccole. Tre grandi scalinate portano all'ingresso in alto."],
+ ["Il tempio in cima","Sulla cima sorge il tempio di Nanna, il dio Luna. Il complesso era anche il luogo dove si portavano i raccolti e dove si teneva la contabilità."]
+];
+var zr=$("#zslider");
+function zdraw(){
+  var s=+zr.value;
+  ["z1","z2","z3","z4","z5"].forEach(function(id,k){
+    var el=document.getElementById(id);
+    var show=false;
+    if(id==="z1")show=s>=1;
+    if(id==="z2")show=s>=2;
+    if(id==="z3")show=s>=3;
+    if(id==="z4")show=s>=4;
+    if(id==="z5")show=s>=5;
+    el.style.opacity=show?1:0;
+  });
+  /* il nucleo (z2) e le terrazze superiori scompaiono sotto il rivestimento quando vengono coperti */
+  $("#zt").textContent=zs[s][0];$("#zd").textContent=zs[s][1];
+  /* z4 mostra le terrazze rivestite; prima di s=4 le terrazze alte restano sotto z2 */
+}
+zr.addEventListener("input",zdraw);zdraw();
+function calc(){
+  var w=+$("#cw").value,b=+$("#cb").value;
+  $("#cwo").textContent=w;$("#cbo").textContent=b;
+  var days=Math.ceil(720000/(w*b));
+  var txt=days+" giorni di posa";
+  if(days>=365){txt+=" (circa "+(days/365).toFixed(1).replace(".",",")+" anni)"}
+  $("#cres").textContent=txt;
+}
+$("#cw").addEventListener("input",calc);$("#cb").addEventListener("input",calc);calc();
+
+/* ---------- PERSONAGGI ---------- */
+var people=[
+ {n:"Sacerdote",h:"Al servizio di Nanna",l:["All'alba prepara le offerte per il dio: cibo, bevande, tessuti.","Conosce il calendario delle feste e dei riti, che scandiscono l'anno della città.","Sorveglia i magazzini del tempio insieme agli addetti."],s:"Il suo potere viene dal rapporto con la divinità e dalla gestione delle ricchezze del tempio.",q:"Un sacerdote era soltanto un uomo di fede, oppure anche un amministratore?"},
+ {n:"Scriba",h:"Colui che sa scrivere",l:["Ha studiato a lungo copiando segni su tavolette di argilla.","Registra entrate e uscite di orzo, animali e tessuti.","Scrive contratti, ricevute e lettere, e conserva le tavolette in archivi."],s:"Di tavolette amministrative di Ur III se ne conoscono circa 120.000: la città documentava quasi tutto.",q:"Perché saper scrivere dava tanto potere in una società quasi tutta analfabeta?"},
+ {n:"Contadino",h:"Il campo e il canale",l:["Lavora i campi di orzo e pulisce i canali di irrigazione.","Consegna una parte del raccolto al tempio o ai funzionari del re.","Riceve in cambio razioni e protezione, e può essere chiamato a lavorare per lo Stato."],s:"Il suo lavoro produce il surplus che mantiene tutti gli altri mestieri.",q:"Chi dipendeva dal lavoro del contadino, anche senza saperlo?"},
+ {n:"Mercante",h:"Dal porto al mondo",l:["Carica sulle barche i prodotti della città, per esempio tessuti e cereali.","Porta indietro ciò che manca in pianura: pietre, legno e metalli.","Registra ogni scambio su una tavoletta, per non avere contestazioni."],s:"Le merci arrivavano da regioni lontane, e questo collegava Ur ad altre civiltà.",q:"Quali materiali non si trovavano in Mesopotamia e quindi andavano comprati altrove?"}
+];
+var tabs=$("#tabs");
+people.forEach(function(p,i){
+  var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.textContent=p.n;
+  b.addEventListener("click",function(){showPerson(i)});tabs.appendChild(b);
+});
+function showPerson(i){
+  var p=people[i];
+  $$(".tab").forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false")});
+  $("#person").innerHTML="<div><p class='kicker'>"+p.h+"</p><h3>Una giornata da "+p.n.toLowerCase()+"</h3><ul>"+p.l.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></div><div><p>"+p.s+"</p><div class='ask'><b>Domanda per la classe:</b> "+p.q+"</div></div>";
+}
+showPerson(0);
+
+/* ---------- ECONOMIA ---------- */
+var fl=[
+ ["Raccolto","I contadini mietono l'orzo nei campi irrigati. È la ricchezza principale della città.","Il lavoro dei campi produce più di quanto serve alle famiglie che lo svolgono."],
+ ["Consegna","Una parte del raccolto viene portata ai magazzini del tempio e dell'amministrazione.","Il tempio funziona come grande deposito centrale."],
+ ["Registrazione","Gli scribi scrivono su tavolette di argilla chi ha consegnato, che cosa e quanto.","Nascono la contabilità e l'archivio: è uno dei motivi per cui si inventa la scrittura."],
+ ["Ridistribuzione","Il cibo immagazzinato viene dato come razioni a operai e dipendenti, usato per le offerte al dio e tenuto come scorta.","Il sistema permetteva di mantenere persone che non lavoravano la terra e di affrontare i raccolti scarsi."]
+];
+var fi=0;
+fl.forEach(function(f,i){
+  var d=document.createElement("button");d.type="button";d.className="node";
+  d.innerHTML="<span class='n'>"+(i+1)+"</span><b>"+f[0]+"</b>";
+  d.addEventListener("click",function(){fi=i;fdraw()});$("#flow").appendChild(d);
+});
+function fdraw(){
+  $$(".node").forEach(function(n,k){n.classList.toggle("on",k===fi)});
+  $("#flowtext").innerHTML="<h3>"+(fi+1)+". "+fl[fi][0]+"</h3><p style='margin:0 0 .5em'>"+fl[fi][1]+"</p><p class='note' style='margin:0'>"+fl[fi][2]+"</p>";
+  $("#fprev").disabled=fi===0;$("#fnext").disabled=fi===fl.length-1;
+}
+$("#fprev").addEventListener("click",function(){if(fi>0){fi--;fdraw()}});
+$("#fnext").addEventListener("click",function(){if(fi<fl.length-1){fi++;fdraw()}});
+fdraw();
+
+/* ---------- CUNEIFORME STILIZZATO ---------- */
+var slots=[[13,11,0],[13,26,0],[13,41,0],[35,11,90],[35,26,45],[35,41,135]];
+function wedge(x,y,a){return "<polygon transform='translate("+x+" "+y+") rotate("+a+")' points='-10,-4.5 -10,4.5 10,0'/>"}
+function glyph(ch){
+  var idx=ch.charCodeAt(0)-97;
+  var mask=(idx*37+11)%64;if(mask===0)mask=63;
+  var s="";
+  for(var k=0;k<6;k++){if(mask&(1<<k))s+=wedge(slots[k][0],slots[k][1],slots[k][2])}
+  return "<svg viewBox='0 0 48 52' aria-hidden='true'>"+s+"</svg>";
+}
+function renderName(){
+  var raw=$("#nm").value.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  var out="";
+  for(var i=0;i<raw.length;i++){
+    var c=raw[i];
+    if(c>="a"&&c<="z")out+=glyph(c);
+    else if(c===" ")out+="<span class='gap'></span>";
+  }
+  $("#tablet").innerHTML=out||"<span class='note' style='color:#3a2412'>Scrivi un nome per vederlo sulla tavoletta.</span>";
+  $("#tablet").setAttribute("aria-label","Il nome «"+$("#nm").value+"» in segni cuneiformi stilizzati");
+}
+$("#nm").addEventListener("input",renderName);renderName();
+
+/* carattere cuneiforme non disponibile: nascondo i segni e lo dico */
+if(document.fonts&&document.fonts.load){
+  document.fonts.load('48px "Noto Sans Cuneiform"','\u{1202D}').then(function(f){
+    if(!f||!f.length){$$(".sign .g").forEach(function(g){g.textContent="—"})}
+  }).catch(function(){});
+}
+
+/* ---------- QUIZ ---------- */
+var Q=[
+ {q:"Quale re fece iniziare la costruzione dello zigurat di Ur?",o:["Ur-Nammu","Hammurabi","Sargon","Gilgamesh"],a:0,e:"Fu Ur-Nammu, primo re della terza dinastia di Ur, intorno al 2100 a.C. Hammurabi regnò molto dopo, a Babilonia."},
+ {q:"A quale divinità era dedicato il tempio sulla cima?",o:["Al dio Sole","A Nanna, il dio Luna","A Marduk","A Zeus"],a:1,e:"Nanna, in accadico Sîn, era il dio Luna e protettore di Ur."},
+ {q:"Di quali materiali era fatto lo zigurat?",o:["Solo pietra calcarea","Legno e canne","Nucleo di mattoni crudi e rivestimento di mattoni cotti con bitume","Marmo e oro"],a:2,e:"In pianura non c'è pietra: si usavano mattoni di argilla, e il bitume rendeva impermeabile il rivestimento."},
+ {q:"Oltre alla religione, quale funzione aveva il complesso del tempio?",o:["Era una fortezza militare","Raccoglieva, registrava e ridistribuiva beni","Era il mercato degli schiavi","Era una scuola di danza"],a:1,e:"Il tempio era anche un centro amministrativo: i raccolti venivano portati lì, registrati dagli scribi e ridistribuiti."},
+ {q:"Che cosa significa «cuneiforme»?",o:["Scrittura sacra","Scrittura a forma di cuneo","Scrittura dei re","Scrittura veloce"],a:1,e:"Viene dal latino cuneus, «cuneo»: i segni sembrano chiodi o cunei."},
+ {q:"Con che cosa si scriveva sulle tavolette?",o:["Con una penna d'oca e inchiostro","Con un pennello e vernice","Con una cannuccia o uno stilo premuto sull'argilla umida","Con un coltello sulla pietra"],a:2,e:"L'argilla era abbondante e poco costosa; lo stilo lasciava il segno a forma di cuneo."},
+ {q:"In quale città sono state trovate alcune delle più antiche tavolette con segni di scrittura?",o:["Uruk","Atene","Roma","Menfi"],a:0,e:"Uruk, nel sud della Mesopotamia, è stata chiamata «la prima città della storia»: le sue tavolette registravano beni e amministrazione."},
+ {q:"Circa quanti mattoni cotti si stima fossero serviti per la sola parte bassa dello zigurat?",o:["72.000","720.000","7 milioni","70 milioni"],a:1,e:"Si stimano circa 720.000 mattoni cotti per la parte sotto la prima terrazza, senza contare il nucleo di mattoni crudi."}
+];
+var qi=0,sc=0,order=[],locked=false;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qshow(){
+  locked=false;var d=Q[qi];
+  order=shuffle([0,1,2,3]);
+  var html="<div class='qmeta'><span>Domanda "+(qi+1)+" di "+Q.length+"</span><span>Punti: "+sc+"</span></div><div class='q'>"+d.q+"</div><div class='opts'>";
+  order.forEach(function(k,pos){html+="<button class='opt' type='button' data-k='"+k+"'>"+d.o[k]+"</button>"});
+  html+="</div><div class='fb' id='fb'></div><div class='btnrow'><button class='btn' id='qn' style='display:none'>"+(qi===Q.length-1?"Vedi il risultato":"Avanti")+"</button></div>";
+  $("#quizbox").innerHTML=html;
+  $$(".opt").forEach(function(b){b.addEventListener("click",function(){
+    if(locked)return;locked=true;
+    var k=+b.getAttribute("data-k"),good=k===d.a;
+    if(good)sc++;
+    $$(".opt").forEach(function(x){x.disabled=true;var kk=+x.getAttribute("data-k");if(kk===d.a)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+    $("#fb").innerHTML="<b>"+(good?"Esatto.":"Non proprio.")+"</b> "+d.e;
+    $("#qn").style.display="inline-block";$("#qn").focus();
+  })});
+  $("#qn").addEventListener("click",function(){qi++;if(qi<Q.length)qshow();else qend()});
+}
+function qend(){
+  var m=sc>=7?"Ottimo: puoi spiegare Ur a chiunque.":sc>=5?"Buon lavoro: rivedi la sezione dello zigurat per i dettagli che mancano.":"Riprova dopo aver riguardato la mappa e le sezioni sullo zigurat e sull'economia.";
+  $("#quizbox").innerHTML="<p class='kicker'>Risultato</p><div class='score'>"+sc+" / "+Q.length+"</div><p>"+m+"</p><button class='btn' id='qr' type='button'>Rifai il quiz</button>";
+  $("#qr").addEventListener("click",function(){qi=0;sc=0;qshow()});
+}
+qshow();
+
+/* ---------- NAVIGAZIONE ---------- */
+var secs=$$("main > section");
+var links=$$("nav.top a");
+function curIndex(){
+  var y=window.scrollY+80,idx=0;
+  secs.forEach(function(s,i){if(s.offsetTop<=y)idx=i});
+  return idx;
+}
+function onScroll(){
+  var h=document.documentElement;
+  var pct=(window.scrollY/(h.scrollHeight-window.innerHeight||1))*100;
+  $("#progress").style.width=Math.max(0,Math.min(100,pct))+"%";
+  var i=curIndex();
+  links.forEach(function(a,k){a.classList.toggle("here",k===i)});
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+document.addEventListener("keydown",function(e){
+  var t=e.target&&e.target.tagName;
+  if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT")return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+    var i=curIndex()+(e.key==="ArrowRight"?1:-1);
+    if(i>=0&&i<secs.length){e.preventDefault();secs[i].scrollIntoView({behavior:"smooth",block:"start"})}
+  }
+});
+})();
+</script>
+</body>
+</html>
