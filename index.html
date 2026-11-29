@@ -86,9 +86,8 @@ section{padding:56px 0 24px;scroll-margin-top:44px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
 .tab{background:var(--night-2);border:1px solid var(--night-3);border-radius:8px;padding:10px 16px;font-weight:600}
 .tab[aria-selected="true"]{background:var(--ochre);color:var(--night);border-color:var(--ochre)}
-.person{display:grid;gap:20px;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);align-items:start}
-@media(max-width:900px){.person{grid-template-columns:160px minmax(0,1fr)}.person>div:last-child{grid-column:1/-1}}
-@media(max-width:560px){.person{grid-template-columns:minmax(0,1fr)}}
+.person{display:flow-root}
+@media(max-width:560px){.portrait{float:none!important;margin:0 0 14px!important}}
 .person ul{padding-left:1.1em;margin:0}
 .person li{margin-bottom:.5em}
 .ask{background:var(--night-3);border-radius:10px;padding:12px 14px;margin-top:12px}
@@ -143,11 +142,12 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 .dock input[type=range]{width:84px;accent-color:var(--ochre)}
 .btn.sm{padding:7px 14px;font-size:.92rem}
 .listenrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
-.quote{border-left:4px solid var(--ochre);padding-left:16px;font-size:1.12rem;margin:12px 0}
+.quote{font-size:1.12rem;margin:12px 0;max-width:none}
+.person p{max-width:none}
+.person .note{clear:both}
 .mid{display:flex;gap:8px;flex-wrap:wrap}
-.portrait{width:100%;max-width:200px;aspect-ratio:5/6;border-radius:14px;overflow:hidden;border:1px solid var(--night-3);background:var(--night)}
+.portrait{float:left;width:210px;margin:0 24px 12px 0;aspect-ratio:5/6;border-radius:14px;overflow:hidden;border:1px solid var(--night-3);background:var(--night)}
 .portrait svg,.portrait img{display:block;width:100%;height:100%;object-fit:cover}
-.pcap{font-size:.78rem;color:var(--muted);margin:6px 0 0;max-width:200px}
 /* popup luoghi */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,9,25,.78)}
 .modal.open{display:flex}
@@ -912,7 +912,7 @@ people.forEach(function(p,i){
 function showPerson(i){
   var p=people[i];Voice.stop();
   $$(".tab").forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false")});
-  $("#person").innerHTML="<div><div class='portrait' id='pport'></div><p class='pcap'>Illustrazione ricostruttiva, non una fotografia.</p></div><div><p class='kicker'>"+p.h+"</p><h3>"+p.t+"</h3><p class='quote'>«"+p.say+"»</p></div><div><p class='note'>"+p.s+"</p><div class='ask'><b>Domanda per la classe:</b> "+p.q+"</div><div class='listenrow' id='plisten'></div></div>";
+  $("#person").innerHTML="<div class='portrait' id='pport'></div><p class='kicker'>"+p.h+"</p><h3>"+p.t+"</h3><p class='quote'>«"+p.say+"»</p><p class='note'>"+p.s+"</p><div class='ask'><b>Domanda per la classe:</b> "+p.q+"</div><div class='listenrow' id='plisten'></div>";
   setPortrait($("#pport"),p.v,"Ritratto di "+p.n.toLowerCase());
   $("#plisten").appendChild(Voice.listenBtn("Ascolta la sua voce",function(){return{t:p.say,p:p.v}}));
 }
