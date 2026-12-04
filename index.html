@@ -91,6 +91,12 @@ section{padding:56px 0 24px;scroll-margin-top:44px}
 .person ul{padding-left:1.1em;margin:0}
 .person li{margin-bottom:.5em}
 .ask{background:var(--night-3);border-radius:10px;padding:12px 14px;margin-top:12px}
+.callout{background:var(--night-3);border-left:4px solid var(--ochre);border-radius:10px;padding:14px 18px;margin:20px 0}
+.callout h3{margin:0 0 .4em;font-size:1.1rem;color:var(--ochre)}
+.callout p{margin:0}
+.bul{padding-left:1.2em;margin:.6em 0 1em}
+.bul li{margin-bottom:.55em;max-width:80ch}
+section h3.sub{margin:26px 0 8px}
 /* economia */
 .flow{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 14px;counter-reset:f}
 @media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -182,7 +188,7 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <!-- INIZIO -->
 <section id="inizio" class="hero">
   <p class="kicker">Storia · Prima liceo · Mesopotamia</p>
-  <h1>Ur, la città del <span>dio Luna</span></h1>
+  <h1>Benvenuti a Ur: la <span>metropoli dei Sumeri</span></h1>
   <svg viewBox="0 0 800 300" role="img" aria-label="Lo zigurat di Ur sotto la luna, in una pianura senza montagne">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset=".7" stop-color="#2b3f86"/><stop offset="1" stop-color="#6b5a8a"/></linearGradient>
@@ -208,21 +214,22 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
     <rect x="392" y="118" width="16" height="22" fill="#e0ac48" opacity=".9"/>
     <g fill="#241b12"><rect x="40" y="214" width="40" height="22"/><rect x="92" y="222" width="30" height="14"/><rect x="660" y="218" width="50" height="18"/><rect x="722" y="224" width="36" height="12"/></g>
   </svg>
-  <p class="lead">Intorno al 2100 a.C., nel sud della Mesopotamia, un re fa costruire una montagna artificiale al centro della sua città. Questa pagina ti porta dentro Ur: la mappa, lo zigurat, le persone che ci vivevano e la scrittura con cui tenevano i conti.</p>
+  <p class="lead">Un viaggio interattivo nella Mesopotamia del III millennio a.C., tra templi monumentali, canali navigabili e l'invenzione della scrittura.</p>
+  <p>Situata nella Mesopotamia meridionale (nell'odierno Iraq), vicino all'antica foce del fiume Eufrate, Ur è stata una delle prime e più importanti città-stato della storia umana. Abitata fin dal V millennio a.C., raggiunse il suo massimo splendore intorno al 2100 a.C., quando divenne la capitale di un vasto impero governato dai sovrani della III Dinastia di Ur, come Ur-Nammu e suo figlio Shulgi.</p>
+  <p>Esplorando questo sito scoprirai come era organizzata la città, il funzionamento del suo celebre zigurat, la vita quotidiana dei suoi abitanti, il sistema economico basato sulla redistribuzione delle risorse e l'evoluzione della scrittura cuneiforme.</p>
   <div class="question">Perché costruire una montagna in una pianura dove non ci sono montagne?</div>
   <p class="hint">Scorri la pagina oppure usa le frecce <kbd>←</kbd> <kbd>→</kbd> della tastiera per passare da una sezione all'altra.</p>
   <div class="facts">
-    <div class="fact"><b>≈ 2100 a.C.</b><span>inizio dei lavori sotto il re Ur-Nammu</span></div>
-    <div class="fact"><b>Ur III</b><span>la terza dinastia di Ur (2110–2003 a.C. circa)</span></div>
-    <div class="fact"><b>Nanna</b><span>il dio Luna, protettore della città</span></div>
-    <div class="fact"><b>Iraq</b><span>oggi Tell el-Muqayyar, vicino a Nasiriyya</span></div>
+    <div class="fact"><b>Dove e quando</b><span>Fondata nella bassa Mesopotamia, era un nodo commerciale strategico collegato al Golfo Persico.</span></div>
+    <div class="fact"><b>Età d'oro</b><span>La III Dinastia di Ur (2112-2004 a.C.), epoca di grandi riforme, leggi scritte e opere architettoniche.</span></div>
+    <div class="fact"><b>Oggi</b><span>Sito archeologico dichiarato Patrimonio Mondiale dell'Umanità dall'UNESCO.</span></div>
   </div>
 </section>
 
 <!-- MAPPA -->
 <section id="mappa">
   <p class="kicker">1 · La città</p>
-  <h2>Mappa interattiva di Ur</h2>
+  <h2>Mappa di Ur: esplorazione interattiva</h2>
   <p>Tocca i numeri sulla mappa: ogni luogo si apre in una finestra con la sua scheda. È uno schema semplificato, pensato per capire come erano organizzati gli spazi: non è in scala e non è una ricostruzione esatta.</p>
   <div style="margin-top:20px">
     <div>
@@ -282,10 +289,10 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
           </g>
           <text x="732" y="240" fill="#fff" stroke="#4f86d6" stroke-width="4" paint-order="stroke" font-family="Source Sans 3,sans-serif" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(90 732 240)">Fiume Eufrate</text>
           <!-- hotspot -->
-          <g class="hot" id="h1" tabindex="0" role="button" aria-label="1 Lo zigurat e il recinto sacro" data-i="0"><circle cx="225" cy="196" r="15"/><text x="225" y="202">1</text></g>
+          <g class="hot" id="h1" tabindex="0" role="button" aria-label="1 Il recinto sacro e lo zigurat" data-i="0"><circle cx="225" cy="196" r="15"/><text x="225" y="202">1</text></g>
           <g class="hot" id="h2" tabindex="0" role="button" aria-label="2 Palazzo e tombe reali" data-i="1"><circle cx="420" cy="146" r="15"/><text x="420" y="152">2</text></g>
-          <g class="hot" id="h3" tabindex="0" role="button" aria-label="3 Il quartiere delle case" data-i="2"><circle cx="566" cy="200" r="15"/><text x="566" y="206">3</text></g>
-          <g class="hot" id="h4" tabindex="0" role="button" aria-label="4 Il porto sul canale" data-i="3"><circle cx="334" cy="290" r="15"/><text x="334" y="296">4</text></g>
+          <g class="hot" id="h3" tabindex="0" role="button" aria-label="3 I quartieri abitativi" data-i="2"><circle cx="566" cy="200" r="15"/><text x="566" y="206">3</text></g>
+          <g class="hot" id="h4" tabindex="0" role="button" aria-label="4 I porti sul canale e il fiume Eufrate" data-i="3"><circle cx="334" cy="290" r="15"/><text x="334" y="296">4</text></g>
           <g class="hot" id="h5" tabindex="0" role="button" aria-label="5 I campi irrigati" data-i="4"><circle cx="190" cy="420" r="15"/><text x="190" y="426">5</text></g>
         </svg>
       </div>
@@ -298,9 +305,17 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <section id="zigurat">
   <p class="kicker">2 · Il monumento</p>
   <h2>Lo zigurat di Ur da vicino</h2>
-  <p>Lo zigurat è una torre a terrazze sulla cui cima sorgeva il tempio del dio. Quello di Ur ha un nome sumerico, <i>Etemenniguru</i>, e fu iniziato dal re Ur-Nammu.</p>
-  <p>Il nucleo era di mattoni crudi, fatti di fango e canne e asciugati al sole. Il rivestimento esterno era di mattoni cotti uniti con il bitume, una specie di catrame naturale che rende impermeabile. Tra gli strati correvano stuoie di canne e c'erano piccoli fori per far uscire l'acqua piovana. Tre grandi scalinate salivano alla prima terrazza. Gli archeologi l'hanno scavato negli anni Venti del Novecento, con la guida di Leonard Woolley.</p>
-  <p class="note">Quello che si vede oggi è in parte ricostruito: il monumento fu restaurato già in antichità e di nuovo negli anni Ottanta del Novecento.</p>
+  <h3 class="sub">Una montagna artificiale per avvicinarsi agli dèi</h3>
+  <p>Costruito intorno al 2100 a.C. per volere del re Ur-Nammu e completato dal figlio Shulgi, il Grande zigurat di Ur (in sumerico <i>Etemenniguru</i>) era dedicato a Nanna, il dio della Luna e protettore della città. A differenza delle piramidi egizie, lo zigurat non era una tomba per i sovrani, ma una monumentale piattaforma a terrazze sovrapposte costruita per avvicinare il tempio del dio al cielo e renderlo visibile da tutta la pianura circostante.</p>
+  <h3 class="sub">Struttura e tecnica costruttiva</h3>
+  <ul class="bul">
+    <li><b>Dimensioni e scalinate:</b> La base rettangolare misurava circa 64 metri per 46 metri e l'edificio raggiungeva in origine un'altezza stimata di circa 25-30 metri, articolata su tre livelli collegati da tre imponenti scalinate monumentali che convergevano verso l'alto.</li>
+    <li><b>Materiali ingegnosi:</b> Il nucleo interno era realizzato con milioni di mattoni crudi (fango e paglia essiccati al sole), mentre il rivestimento esterno era costituito da uno strato spesso oltre due metri di mattoni cotti in fornace e sigillati con il bitume (asfalto naturale). Questa tecnica rendeva la struttura impermeabile, proteggendo l'interno dalla pioggia e dall'umidità.</li>
+    <li><b>Effetto ottico e stabilità:</b> Le pareti esterne presentavano una leggera inclinazione verso l'interno, un accorgimento tecnico che aumentava la stabilità dell'edificio e creava un effetto ottico imponente.</li>
+    <li><b>Il santuario sulla sommità:</b> Sulla terrazza più alta sorgeva il santuario vero e proprio del dio Nanna, riservato esclusivamente ai sacerdoti per le cerimonie religiose e le offerte di cibo, bevande e incenso. Costruito con mattoni più leggeri, questo tempio sommitale è andato quasi del tutto perduto.</li>
+  </ul>
+  <div class="callout"><h3>Curiosità storica: il restauro antico e la tutela moderna</h3><p>Nel VI secolo a.C., oltre millecinquecento anni dopo la sua costruzione, il re neobabilonese Nabonide fece restaurare lo zigurat ormai rovinato, ritrovando nelle fondamenta i cilindri d'argilla con le iscrizioni originali di Ur-Nammu. Oggi il complesso è tutelato come Patrimonio Mondiale UNESCO.</p></div>
+  <p class="note">Gli scavi moderni furono guidati da Leonard Woolley negli anni Venti del Novecento. Quello che si vede oggi è in parte ricostruito: il monumento fu restaurato già in antichità e di nuovo negli anni Ottanta del Novecento.</p>
   <p>Muovi il cursore per costruirlo passo dopo passo.</p>
   <div class="grid">
     <div>
@@ -345,7 +360,7 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
       </div>
       <div class="facts sm">
         <div class="fact"><b>≈ 64 × 46 m</b><span>base del monumento</span></div>
-        <div class="fact"><b>21–30 m</b><span>altezza originaria stimata</span></div>
+        <div class="fact"><b>25–30 m</b><span>altezza originaria stimata</span></div>
         <div class="fact"><b>29 × 29 × 7 cm</b><span>misure di un mattone cotto</span></div>
         <div class="fact"><b>fino a 15 kg</b><span>peso di un mattone cotto</span></div>
       </div>
@@ -356,7 +371,9 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <!-- VITA -->
 <section id="vita">
   <p class="kicker">3 · Le persone</p>
-  <h2>Una giornata a Ur</h2>
+  <h2>Vita a Ur: le persone e la società</h2>
+  <p>La società di Ur era organizzata in modo piramidale: al vertice si trovavano il re (considerato il rappresentante degli dèi in terra), i sacerdoti e gli alti funzionari; al centro c'erano scribi, mercanti, artigiani e contadini liberi; alla base si trovavano gli schiavi (spesso prigionieri di guerra o persone ridotte in schiavitù per debiti).</p>
+  <h3 class="sub">Una giornata a Ur: voci dalla città</h3>
   <p>Scegli un personaggio e ascolta come si presenta, in prima persona. Sono figure tipiche della società di Ur; le loro parole sono ricostruzioni didattiche, costruite a partire da ciò che gli studiosi sanno sul lavoro e sull'amministrazione di quel periodo. Le voci sono sintetizzate dal tuo dispositivo e cambiano da un computer all'altro.</p>
   <div class="tabs" role="tablist" aria-label="Personaggi" id="tabs"></div>
   <div class="card person" id="person" role="tabpanel" aria-live="polite"></div>
@@ -365,14 +382,18 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <!-- ECONOMIA -->
 <section id="economia">
   <p class="kicker">4 · Il tempio al lavoro</p>
-  <h2>Dove finiva il raccolto</h2>
-  <p>Lo zigurat non era solo un luogo di preghiera. Il tempio che vi sorgeva faceva parte di un complesso che aiutava a gestire l'economia della città. Nel periodo di Ur III gli studiosi parlano di un'economia fortemente centralizzata e redistributiva: parte della produzione veniva raccolta, registrata e poi ridistribuita. Segui i quattro passaggi.</p>
+  <h2>Economia: il tempio, il commercio e le razioni</h2>
+  <h3 class="sub">L'economia redistributiva</h3>
+  <p>Nell'epoca della III Dinastia di Ur non esistevano ancora le monete coniate. L'economia cittadina funzionava secondo un sistema definito dagli storici «economia redistributiva»: il Tempio e il Palazzo fungevano da centri di raccolta, controllo e ridistribuzione di tutte le principali risorse agricole e artigianali.</p>
+  <h3 class="sub">Dove finiva il raccolto: le 4 fasi del ciclo economico</h3>
   <div class="flow" id="flow"></div>
   <div class="card flowtext" id="flowtext" aria-live="polite"></div>
   <div class="btnrow" style="margin-top:12px">
     <button class="btn ghost" id="fprev">Indietro</button>
     <button class="btn" id="fnext">Avanti</button>
   </div>
+  <h3 class="sub">I commerci internazionali</h3>
+  <p>La pianura mesopotamica era ricchissima di argilla, cereali e lana, ma priva di metalli, pietre dure e legname robusto. I mercanti di Ur navigavano lungo l'Eufrate e il Golfo Persico per scambiare i prodotti locali con materie prime provenienti da terre lontane: Dilmun (l'odierno Bahrein), Magan (l'Oman, ricco di rame) e Meluhha (la valle dell'Indo, da cui arrivavano lapislazzuli, corniola e legni esotici).</p>
   <div class="facts">
     <div class="fact"><b>≈ 120.000</b><span>tavolette amministrative di Ur III conservate nel mondo</span></div>
     <div class="fact"><b>758</b><span>collezioni in 40 paesi che le custodiscono</span></div>
@@ -382,30 +403,35 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <!-- SCRITTURA -->
 <section id="scrittura">
   <p class="kicker">5 · La scrittura</p>
-  <h2>Laboratorio di cuneiforme</h2>
-  <p>Per tenere i conti serviva scrivere. La scrittura nasce in Mesopotamia alla fine del IV millennio a.C., tra le prime città come Uruk, proprio per registrare beni e razioni. Si premeva una cannuccia o uno stilo su una tavoletta di argilla umida. I segni a forma di chiodo o di cuneo (in latino <i>cuneus</i>) hanno dato il nome <i>cuneiforme</i>.</p>
+  <h2>Scrittura: nasce la memoria della storia</h2>
+  <h3 class="sub">Perché è nata la scrittura?</h3>
+  <p>La scrittura non nacque per scrivere poesie o racconti, ma per una necessità pratica: registrare le merci che entravano e uscivano dai magazzini del tempio e del palazzo. Con l'aumento della popolazione e dei commerci, la memoria umana non bastava più a ricordare quanti sacchi d'orzo o capi di bestiame fossero stati consegnati.</p>
+  <p class="note">Le più antiche tavolette con segni di scrittura sono state trovate a Uruk, nel sud della Mesopotamia. La parola «cuneiforme» viene dal latino <i>cuneus</i>, «cuneo».</p>
+  <h3 class="sub">L'evoluzione del segno: dai pittogrammi al cuneiforme</h3>
   <div class="evo" aria-label="Come cambiano i segni">
     <div class="card">
       <svg viewBox="0 0 160 92" role="img" aria-label="Disegno di una spiga">
         <g stroke="#e0ac48" stroke-width="3" stroke-linecap="round" fill="none"><path d="M80 86V10"/><path d="M80 24L62 12M80 24L98 12M80 40L60 28M80 40L100 28M80 56L62 44M80 56L98 44"/></g>
       </svg>
-      <h3>Un disegno</h3><p class="note" style="margin:0">All'inizio si disegnano gli oggetti, come una spiga d'orzo. Schema esemplificativo.</p>
-    </div>
-    <div class="card">
-      <svg viewBox="0 0 160 92" role="img" aria-label="Disegno semplificato in linee">
-        <g stroke="#e0ac48" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 46H140"/><path d="M50 46L40 30M50 46L40 62M80 46L70 30M80 46L70 62M110 46L100 30M110 46L100 62"/></g>
-      </svg>
-      <h3>Linee semplici</h3><p class="note" style="margin:0">Il disegno si semplifica, perché sull'argilla è più rapido fare tratti brevi.</p>
+      <h3>Fase 1 · Pittogrammi</h3><p class="note" style="margin:0">All'inizio (fine IV millennio a.C.) i segni erano pittogrammi, cioè piccoli disegni stilizzati ma riconoscibili degli oggetti reali, come una testa di bue, una spiga d'orzo o un vaso.</p>
     </div>
     <div class="card">
       <svg viewBox="0 0 160 92" role="img" aria-label="Segni formati da cunei">
         <g fill="#e0ac48"><polygon points="18,38 18,50 62,44"/><polygon points="18,58 18,70 62,64"/><polygon points="78,18 90,18 84,70"/><polygon points="104,26 112,18 134,62 126,66"/></g>
       </svg>
-      <h3>Cunei</h3><p class="note" style="margin:0">Il tratto diventa un cuneo: da qui la scrittura cuneiforme, usata per migliaia di anni.</p>
+      <h3>Fase 2 · Segni a cuneo</h3><p class="note" style="margin:0">Con il passare del tempo, per scrivere più velocemente, gli scribi iniziarono a premere sull'argilla fresca uno stilo di canna tagliato a punta triangolare. I tratti curvi lasciarono il posto a brevi incisioni a forma di chiodo o cuneo: nacque così la scrittura cuneiforme.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 160 92" role="img" aria-label="Un segno che vale una parola e un segno che vale una sillaba">
+        <g fill="#e0ac48"><polygon points="14,22 14,32 42,27"/><polygon points="14,38 14,48 42,43"/><polygon points="50,14 58,14 54,52"/><polygon points="100,22 100,32 128,27"/><polygon points="106,40 114,40 110,52"/></g>
+        <g fill="#f4ecd0" font-size="12" font-family="Source Sans 3,sans-serif" text-anchor="middle"><text x="40" y="76">parola</text><text x="118" y="76">sillaba</text></g>
+      </svg>
+      <h3>Fase 3 · Suoni e sillabe</h3><p class="note" style="margin:0">Il cuneiforme non era un alfabeto (come il nostro, in cui ogni lettera corrisponde a un suono), ma un sistema misto logografico e sillabico: i segni rappresentavano intere parole oppure singole sillabe, richiedendo anni di studio nella scuola degli scribi (Edubba).</p>
     </div>
   </div>
+  <div class="callout"><h3>Un primato giuridico: il Codice di Ur-Nammu</h3><p>Oltre alle tavolette contabili, a Ur venne redatto il Codice di Ur-Nammu (intorno al 2100 a.C.): è la più antica raccolta di leggi scritte conosciuta nella storia umana, precedente di circa tre secoli al più famoso Codice di Hammurabi.</p></div>
   <div class="card">
-    <h3>Scrivi il tuo nome</h3>
+    <h3>Laboratorio di cuneiforme: scrivi il tuo nome</h3>
     <p class="note">Questa è una versione stilizzata: a ogni lettera corrisponde un disegno di cunei, per giocare con l'aspetto della scrittura. Il cuneiforme vero era diverso, perché i segni di solito rappresentavano parole o sillabe, non lettere.</p>
     <label for="nm" class="note">Il tuo nome (massimo 14 lettere)</label>
     <input id="nm" class="nameinput" type="text" maxlength="14" value="Michele" autocomplete="off">
@@ -425,14 +451,28 @@ kbd{border:1px solid var(--muted);border-radius:4px;padding:0 5px;font-size:.8re
 <!-- QUIZ -->
 <section id="quiz">
   <p class="kicker">6 · Verifica</p>
-  <h2>Quanto hai imparato?</h2>
+  <h2>Quiz finale: metti alla prova ciò che hai imparato!</h2>
   <div class="card" id="quizbox" aria-live="polite"></div>
 </section>
 
 <!-- FONTI -->
 <section id="fonti">
   <p class="kicker">Fonti</p>
-  <h2>Dove ho preso le informazioni</h2>
+  <h2>Fonti e approfondimenti</h2>
+  <p>Riferimenti storici, archeologici e sitografici utilizzati per la realizzazione del progetto:</p>
+  <h3 class="sub">Fonti storiche e archeologiche</h3>
+  <ul class="bul">
+    <li><b>Sito archeologico:</b> Rovine del Grande zigurat di Ur e del Recinto Sacro (Tell el-Muqayyar, Iraq), sito Patrimonio Mondiale UNESCO.</li>
+    <li><b>Reperti delle Tombe Reali:</b> Stendardo di Ur (c. 2500 a.C.), Lire della Regina Puabi e Gioco Reale di Ur (conservati al British Museum di Londra e al Penn Museum di Filadelfia).</li>
+    <li><b>Fonti scritte antiche:</b> Codice di Ur-Nammu (c. 2100 a.C., Museo dell'Antico Oriente di Istanbul) e tavolette amministrative della III Dinastia di Ur.</li>
+  </ul>
+  <h3 class="sub">Sitografia di riferimento</h3>
+  <ul class="bul">
+    <li><a href="https://whc.unesco.org/">UNESCO World Heritage Centre</a>: The Ahwar of Southern Iraq: Refuge of Biodiversity and the Relict Landscape of the Mesopotamian Cities.</li>
+    <li><a href="https://www.britishmuseum.org/">The British Museum</a>, Collection Online: Mesopotamia / Royal Tombs of Ur.</li>
+    <li><a href="https://www.ur-online.org/">Penn Museum</a>, Ur Digitization Project (ur-online.org).</li>
+  </ul>
+  <h3 class="sub">Altre fonti usate per cifre e dettagli</h3>
   <ol class="src">
     <li><a href="https://www.britannica.com/topic/ziggurat-at-Ur">Encyclopaedia Britannica, «ziggurat at Ur»</a>: materiali, rivestimento, fori di drenaggio.</li>
     <li><a href="https://smarthistory.org/?p=1038">Smarthistory, «The Great Ziggurat of Ur»</a>: dimensioni dei mattoni, 720.000 mattoni cotti, restauri.</li>
@@ -726,11 +766,11 @@ $("#stopvoice").addEventListener("click",function(){Voice.stop()});
 
 /* ---------- MAPPA ---------- */
 var places=[
- {t:"Lo zigurat e il recinto sacro",p:["Al centro del recinto sacro sorge lo zigurat, dedicato a Nanna, il dio Luna e protettore di Ur. In cima c'era il tempio vero e proprio.","Il complesso del tempio era anche un centro amministrativo: qui si portava parte dei raccolti e qui lavoravano gli scribi."],q:"Perché il tempio è al centro della città e non in periferia?"},
- {t:"Il palazzo e le tombe reali",p:["Accanto al recinto sacro si trovavano gli edifici del potere. Del periodo di Ur III si conservano bene, oltre allo zigurat, il palazzo di Ur-Nammu (chiamato E-hursag) e le tombe dei sovrani.","Il re governava con l'aiuto di funzionari e scribi, e si presentava come scelto dagli dèi."],q:"Che cosa dice la vicinanza tra palazzo e tempio sul potere del re?"},
- {t:"Il quartiere delle case",p:["Le persone comuni vivevano in case di mattoni crudi, strette tra vicoli. Le case note dagli scavi di Ur, di un periodo poco più tardo, avevano le stanze disposte intorno a un cortile centrale.","Qui abitavano artigiani, famiglie di contadini e funzionari di rango più basso."],q:"Perché secondo te si usava il mattone crudo e non la pietra?"},
- {t:"Il porto sul canale",p:["Ur sorgeva vicino all'Eufrate e a una rete di canali. Le barche portavano e portavano via merci, perché i trasporti per acqua erano molto più comodi di quelli via terra.","Il porto era anche un luogo di scambi con città lontane."],q:"Che cosa mancava nella pianura mesopotamica e doveva arrivare da fuori?"},
- {t:"I campi irrigati",p:["Fuori dalle mura c'erano i campi, coltivati soprattutto a orzo e irrigati con i canali. In Mesopotamia l'agricoltura produceva un surplus, cioè più di quanto serviva ai contadini.","Quel surplus manteneva sacerdoti, scribi, artigiani e operai: senza di esso le città non avrebbero potuto crescere."],q:"Perché il canale è importante quanto il campo?"}
+ {t:"Il recinto sacro e lo zigurat",p:["Era il cuore religioso e amministrativo di Ur, delimitato da un doppio muro di cinta chiamato Temenos con porte monumentali che lo separavano dai quartieri residenziali.","Oltre allo zigurat, ospitava santuari (come quello dedicato alla dea Ningal), cortili cerimoniali, il Giparu (la residenza delle alte sacerdotesse del dio Nanna), gli archivi amministrativi e grandi magazzini dove venivano custodite le offerte e i beni gestiti dal tempio."],q:"Perché il tempio è al centro della città e non in periferia?"},
+ {t:"Il palazzo e le tombe reali",p:["In quest'area sorgevano gli edifici legati al potere del sovrano, tra cui il palazzo reale della III Dinastia noto come Ehursag, iniziato da Ur-Nammu e completato dal figlio Shulgi.","Accanto si trova l'antica necropoli scavata negli anni Venti del Novecento dall'archeologo inglese Leonard Woolley: le Tombe Reali (risalenti al periodo Protodinastico, 2600-2500 a.C., tra cui quella della regina Puabi) hanno restituito corredi straordinari in oro, argento e lapislazzuli, oltre a capolavori come lo Stendardo di Ur, le Lire di Ur e il celebre Gioco Reale."],q:"Che cosa dice la vicinanza tra palazzo e tempio sul potere del re?"},
+ {t:"I quartieri abitativi",p:["Protetti dalle possenti mura esterne della città, i quartieri residenziali erano attraversati da vicoli stretti e irregolari. Le case erano costruite con mattoni di fango essiccato e si sviluppavano attorno a un cortile interno aperto, che garantiva luce, aria e la raccolta dell'acqua piovana.","Alcune abitazioni comprendevano una piccola cappella domestica e una tomba di famiglia sotto il pavimento. Qui vivevano famiglie comuni, piccoli commercianti e artigiani come vasai, tessitori e falegnami."],q:"Perché secondo te si usava il mattone crudo e non la pietra?"},
+ {t:"I porti sul canale e il fiume Eufrate",p:["Ur disponeva di due porti principali, uno a nord e uno a ovest, collegati a canali navigabili che univano la città alle vie d'acqua della Mesopotamia e al Golfo Persico. Da qui partivano imbarcazioni cariche di cereali e tessuti e arrivavano merci pesanti come legno, pietre e rame.","Nei millenni successivi, il corso dell'Eufrate si è spostato verso est e i sedimenti fluviali hanno fatto avanzare la linea di costa, lasciando oggi le rovine di Ur nel pieno entroterra iracheno."],q:"Che cosa mancava nella pianura mesopotamica e doveva arrivare da fuori?"},
+ {t:"I campi irrigati",p:["Poiché nella pianura mesopotamica le piogge erano scarse, l'agricoltura era possibile solo grazie a una fitta rete di canali, dighe e bacini artificiali che portavano l'acqua dell'Eufrate fino ai campi.","La manutenzione di queste opere idrauliche richiedeva il lavoro collettivo della comunità, coordinato dai funzionari del re e del tempio per prevenire sia la siccità sia le piene improvvise. Si coltivavano soprattutto orzo (il cereale più resistente alla salinità del terreno), legumi e palme da dattero."],q:"Perché il canale è importante quanto il campo?"}
 ];
 var SND=["Musica di lira, inventata: non sappiamo come suonasse la musica sumerica.", "Musica lenta e solenne di lira, con archi cupi, torce che crepitano e una campana lontana. È musica inventata.", "Il chiacchiericcio di una piccola folla: voci sintetizzate, senza parole, con qualche rumore di vasellame.", "L'acqua del canale, il battere dei remi e le voci lontane del porto.", "Un piccolo canale, uccelli, cicale e il vento tra l'orzo."];
 var cur=0,lastFocus=null;
@@ -801,7 +841,7 @@ markPlace(0);
 var zs=[
  ["Il terreno","Prima dei lavori c'è solo la pianura. Per vedere lo zigurat da lontano, bisogna alzarlo: è questo il suo scopo."],
  ["La base","Si prepara una piattaforma solida. Ur è in una pianura alluvionale, quindi il terreno va reso stabile prima di costruire in alto."],
- ["Il nucleo di mattoni crudi","Il corpo dell'edificio è di mattoni crudi, fatti di fango e canne e asciugati al sole. Sono economici e se ne possono produrre moltissimi."],
+ ["Il nucleo di mattoni crudi","Il corpo dell'edificio è di mattoni crudi, fatti di fango e canne e asciugati al sole. Sono economici e se ne possono produrre moltissimi. Tra gli strati correvano stuoie di canne e c'erano piccoli fori per far uscire l'acqua piovana."],
  ["Il rivestimento di mattoni cotti","Fuori si applica un rivestimento di mattoni cotti uniti con il bitume. Protegge il nucleo dalla pioggia e dall'umidità. Si stima circa 720.000 mattoni solo per la parte bassa."],
  ["Le terrazze","Sopra la prima terrazza ne vengono costruite altre, sempre più piccole. Tre grandi scalinate portano all'ingresso in alto."],
  ["Il tempio in cima","Sulla cima sorge il tempio di Nanna, il dio Luna. Il complesso era anche il luogo dove si portavano i raccolti e dove si teneva la contabilità."]
@@ -837,9 +877,9 @@ $("#cw").addEventListener("input",calc);$("#cb").addEventListener("input",calc);
 /* ---------- PERSONAGGI ---------- */
 var people=[
  {n:"Sacerdote",h:"Al servizio di Nanna",t:"Sono un sacerdote di Nanna",v:"sacerdote",say:"Sono un sacerdote di Nanna, il dio Luna, protettore di Ur. Mi alzo prima dell'alba per preparare le offerte per il dio: cibo, bevande e tessuti. Conosco il calendario delle feste e dei riti, perché sono loro a scandire l'anno della città. Con gli addetti controllo anche i magazzini del tempio, dove si conserva l'orzo che arriva dai campi. Per noi servire il dio e far funzionare il tempio sono la stessa cosa.",s:"Il suo potere viene dal rapporto con la divinità e dalla gestione delle ricchezze del tempio.",q:"Un sacerdote era soltanto un uomo di fede, oppure anche un amministratore?"},
- {n:"Scriba",h:"Colui che sa scrivere",t:"Sono uno scriba",v:"scriba",say:"Sono uno scriba. Da ragazzo ho passato anni a copiare segni su tavolette di argilla, finché la mano ha imparato da sola. Oggi registro entrate e uscite: orzo, animali, tessuti. Scrivo contratti, ricevute e lettere, e le tavolette finiscono negli archivi. Chi sa scrivere come me fa un lavoro che quasi nessun altro sa fare.",s:"Di tavolette amministrative di Ur III se ne conoscono circa 120.000: la città documentava quasi tutto.",q:"Perché saper scrivere dava tanto potere in una società quasi tutta analfabeta?"},
- {n:"Contadino",h:"Il campo e il canale",t:"Sono un contadino",v:"contadino",say:"Sono un contadino. Lavoro i campi di orzo e ogni anno ripulisco i canali, perché senza acqua non cresce niente. Una parte del raccolto la consegno al tempio e ai funzionari del re; in cambio ricevo razioni e protezione. A volte mi chiamano a lavorare per lo Stato, e allora devo lasciare il campo. Il mio lavoro nutre anche chi non tocca mai la terra.",s:"Il suo lavoro produce il surplus che mantiene tutti gli altri mestieri.",q:"Chi dipendeva dal lavoro del contadino, anche senza saperlo?"},
- {n:"Mercante",h:"Dal porto al mondo",t:"Sono un mercante",v:"mercante",say:"Sono un mercante. Carico sulle barche i prodotti della città, per esempio tessuti e cereali, e riporto indietro quello che qui in pianura manca: pietre, legno e metalli. Ogni scambio lo faccio scrivere su una tavoletta, così nessuno può contestarlo. Viaggio fino a città lontane, e così Ur resta legata a molte altre civiltà.",s:"Le merci arrivavano da regioni lontane, e questo collegava Ur ad altre civiltà.",q:"Quali materiali non si trovavano in Mesopotamia e quindi andavano comprati altrove?"}
+ {n:"Scriba",h:"Colui che sa scrivere",t:"Sono uno scriba",v:"scriba",say:"Ogni giorno controlliamo le entrate di orzo, lana e bestiame, annotiamo tutto sulle tavolette d'argilla e organizziamo le offerte quotidiane per il dio Nanna e la dea Ningal. Nella scuola degli scribi (Edubba) abbiamo studiato per anni per imparare a incidere i segni cuneiformi e a fare i calcoli necessari per gestire le risorse della città.",s:"Di tavolette amministrative di Ur III se ne conoscono circa 120.000: la città documentava quasi tutto.",q:"Perché saper scrivere dava tanto potere in una società quasi tutta analfabeta?"},
+ {n:"Contadino",h:"Il campo e il canale",t:"Sono un contadino",v:"contadino",say:"Il nostro lavoro segue il ritmo delle stagioni, dei canali e dei raccolti: coltiviamo l'orzo, lavoriamo la lana nei laboratori tessili e usiamo l'argilla e le canne delle zone umide per costruire case, stuoie e recipienti, oltre al bitume per impermeabilizzare barche e muri.",s:"Il suo lavoro produce il surplus che mantiene tutti gli altri mestieri.",q:"Chi dipendeva dal lavoro del contadino, anche senza saperlo?"},
+ {n:"Mercante",h:"Dal porto al mondo",t:"Sono un mercante",v:"mercante",say:"Lungo i canali trasportiamo sacchi di cereali, tessuti pregiati e datteri verso i porti cittadini. Da lì partono le nostre spedizioni navali verso il Golfo Persico in cambio di rame, legname da costruzione e pietre dure che mancano nella pianura mesopotamica.",s:"Le merci arrivavano da regioni lontane, e questo collegava Ur ad altre civiltà.",q:"Quali materiali non si trovavano in Mesopotamia e quindi andavano comprati altrove?"}
 ];
 
 /* ---------- RITRATTI ---------- */
@@ -849,7 +889,7 @@ function head(hy){
    +'<ellipse cx="70" cy="'+(hy+4)+'" rx="5" ry="8" fill="#b97d52"/><ellipse cx="130" cy="'+(hy+4)+'" rx="5" ry="8" fill="#b97d52"/>'
    +'<ellipse cx="100" cy="'+hy+'" rx="30" ry="36" fill="'+SK+'"/>'
    +'<ellipse cx="89" cy="'+hy+'" rx="3.4" ry="2.4" fill="'+DK+'"/><ellipse cx="111" cy="'+hy+'" rx="3.4" ry="2.4" fill="'+DK+'"/>'
-   +'<path d="M82 '+(hy-8)+' Q89 '+(hy-12)+'96 '+(hy-8)+' M104 '+(hy-8)+' Q111 '+(hy-12)+' 118 '+(hy-8)+'" stroke="'+DK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+   +'<path d="M82 '+(hy-8)+' Q89 '+(hy-12)+' 96 '+(hy-8)+' M104 '+(hy-8)+' Q111 '+(hy-12)+' 118 '+(hy-8)+'" stroke="'+DK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
    +'<path d="M100 '+(hy+2)+' L97 '+(hy+14)+' Q100 '+(hy+16)+' 103 '+(hy+14)+'" stroke="#9b6a43" stroke-width="2" fill="none" stroke-linecap="round"/>'
    +'<path d="M92 '+(hy+22)+' Q100 '+(hy+26)+' 108 '+(hy+22)+'" stroke="#7a3f2c" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
 }
@@ -920,10 +960,10 @@ showPerson(0);
 
 /* ---------- ECONOMIA ---------- */
 var fl=[
- ["Raccolto","I contadini mietono l'orzo nei campi irrigati. È la ricchezza principale della città.","Il lavoro dei campi produce più di quanto serve alle famiglie che lo svolgono."],
- ["Consegna","Una parte del raccolto viene portata ai magazzini del tempio e dell'amministrazione.","Il tempio funziona come grande deposito centrale."],
- ["Registrazione","Gli scribi scrivono su tavolette di argilla chi ha consegnato, che cosa e quanto.","Nascono la contabilità e l'archivio: è uno dei motivi per cui si inventa la scrittura."],
- ["Ridistribuzione","Il cibo immagazzinato viene dato come razioni a operai e dipendenti, usato per le offerte al dio e tenuto come scorta.","Il sistema permetteva di mantenere persone che non lavoravano la terra e di affrontare i raccolti scarsi."]
+ ["Raccolta","Dai campi irrigati, dai pascoli e dai laboratori artigianali arrivano al Tempio e al Palazzo quote di orzo, datteri, lana, olio, pesce e bestiame sotto forma di tributi o come produzione diretta delle terre templari.","Il lavoro dei campi produce più di quanto serve alle famiglie che lo svolgono."],
+ ["Consegna e controllo","Gli scribi contano, misurano e pesano ogni consegna, incidendo su tavolette d'argilla quantità, provenienza, nomi dei responsabili e data, autenticando spesso il documento con un sigillo cilindrico.","Nascono la contabilità e l'archivio: è uno dei motivi per cui si inventa la scrittura."],
+ ["Registrazione e stoccaggio","I beni raccolti vengono stoccati nei magazzini e nei granai del complesso templare, al riparo dall'umidità e dai parassiti, pronti per essere inventariati e gestiti durante tutto l'anno.","Il tempio funziona come grande deposito centrale."],
+ ["Ridistribuzione","Dai magazzini partono razioni periodiche (soprattutto orzo, birra, olio e tessuti) destinate a contadini, operai dei cantieri, artigiani, sacerdoti e funzionari in base al ruolo svolto, oltre a una riserva strategica per i periodi di carestia e per gli scambi commerciali.","Il sistema permetteva di mantenere persone che non lavoravano la terra e di affrontare i raccolti scarsi."]
 ];
 var fi=0;
 fl.forEach(function(f,i){
@@ -973,6 +1013,12 @@ if(document.fonts&&document.fonts.load){
 
 /* ---------- QUIZ ---------- */
 var Q=[
+ {q:"Qual era la funzione principale dello zigurat di Ur?",o:["Era la tomba segreta del re Ur-Nammu","Era una piattaforma a terrazze su cui sorgeva il tempio del dio Nanna","Era una fortezza militare per difendere il porto","Era il mercato coperto della città"],a:1,e:"A differenza delle piramidi egizie, lo zigurat non era una tomba ma un edificio religioso costruito per avvicinare il santuario del dio al cielo."},
+ {q:"Perché il rivestimento esterno dello zigurat era fatto di mattoni cotti uniti con bitume?",o:["Solo per decorarlo con colori brillanti","Perché i mattoni crudi non esistevano in Mesopotamia","Per proteggere il nucleo interno di mattoni crudi dall'acqua e dall'umidità","Perché il bitume era più economico del fango"],a:2,e:"I mattoni crudi si sarebbero sciolti o rovinati con la pioggia; lo strato esterno di mattoni cotti e bitume rendeva la struttura impermeabile."},
+ {q:"Che cosa si intende per «economia redistributiva» nel periodo di Ur III?",o:["Ogni famiglia vendeva liberamente i propri prodotti usando monete d'oro","Il Tempio e il Palazzo raccoglievano i beni, li registravano e li ridistribuivano sotto forma di razioni","Tutti i raccolti venivano esportati in Egitto","I contadini non pagavano alcun tributo"],a:1,e:"Non esistevano ancora le monete coniate: i beni venivano raccolti nei magazzini centrali, registrati su tavolette e ridistribuiti periodicamente in razioni."},
+ {q:"Come funzionava la scrittura cuneiforme?",o:["Come un alfabeto di 26 lettere","I segni rappresentavano intere parole o sillabe, non singole lettere","Si scriveva solo su fogli di papiro con inchiostro rosso","Era usata esclusivamente per scrivere poesie"],a:1,e:"Il cuneiforme era un sistema logografico e sillabico, non alfabetico, inciso con uno stilo di canna su tavolette d'argilla umida."},
+ {q:"Chi fu l'archeologo che negli anni Venti del Novecento scoprì le Tombe Reali di Ur?",o:["Howard Carter","Heinrich Schliemann","Leonard Woolley","Jean-François Champollion"],a:2,e:"Sir Leonard Woolley guidò gli scavi anglo-americani a Ur tra il 1922 e il 1934, portando alla luce le Tombe Reali e lo Stendardo di Ur."},
+ {q:"Perché oggi le rovine di Ur si trovano nell'entroterra iracheno e non più vicino al mare?",o:["Perché la città fu spostata pietra dopo pietra","Perché il fiume Eufrate ha cambiato corso e i sedimenti hanno allontanato la linea di costa","A causa di un terremoto che ha prosciugato il Golfo Persico","Perché Ur non ha mai avuto porti né fiumi vicini"],a:1,e:"Nel corso dei millenni l'Eufrate ha spostato il proprio letto verso est e i detriti fluviali hanno fatto avanzare la costa del Golfo Persico."},
  {q:"Quale re fece iniziare la costruzione dello zigurat di Ur?",o:["Ur-Nammu","Hammurabi","Sargon","Gilgamesh"],a:0,e:"Fu Ur-Nammu, primo re della terza dinastia di Ur, intorno al 2100 a.C. Hammurabi regnò molto dopo, a Babilonia."},
  {q:"A quale divinità era dedicato il tempio sulla cima?",o:["Al dio Sole","A Nanna, il dio Luna","A Marduk","A Zeus"],a:1,e:"Nanna, in accadico Sîn, era il dio Luna e protettore di Ur."},
  {q:"Di quali materiali era fatto lo zigurat?",o:["Solo pietra calcarea","Legno e canne","Nucleo di mattoni crudi e rivestimento di mattoni cotti con bitume","Marmo e oro"],a:2,e:"In pianura non c'è pietra: si usavano mattoni di argilla, e il bitume rendeva impermeabile il rivestimento."},
@@ -981,13 +1027,11 @@ var Q=[
  {q:"Con che cosa si scriveva sulle tavolette?",o:["Con una penna d'oca e inchiostro","Con un pennello e vernice","Con una cannuccia o uno stilo premuto sull'argilla umida","Con un coltello sulla pietra"],a:2,e:"L'argilla era abbondante e poco costosa; lo stilo lasciava il segno a forma di cuneo."},
  {q:"In quale città sono state trovate alcune delle più antiche tavolette con segni di scrittura?",o:["Uruk","Atene","Roma","Menfi"],a:0,e:"Uruk, nel sud della Mesopotamia, è stata chiamata «la prima città della storia»: le sue tavolette registravano beni e amministrazione."},
  {q:"Circa quanti mattoni cotti si stima fossero serviti per la sola parte bassa dello zigurat?",o:["72.000","720.000","7 milioni","70 milioni"],a:1,e:"Si stimano circa 720.000 mattoni cotti per la parte sotto la prima terrazza, senza contare il nucleo di mattoni crudi."},
- {q:"Chi scavò lo zigurat di Ur negli anni Venti del Novecento?",o:["Howard Carter","Leonard Woolley","Heinrich Schliemann","Arthur Evans"],a:1,e:"Fu l'archeologo britannico Leonard Woolley, con una spedizione dei musei di Londra e Filadelfia. Howard Carter è legato all'Egitto, Schliemann a Troia, Evans a Creta."},
  {q:"Quante grandi scalinate salivano alla prima terrazza dello zigurat?",o:["Una","Due","Tre","Dodici"],a:2,e:"Tre scalinate monumentali convergevano verso l'ingresso alla prima terrazza."},
  {q:"A che cosa serviva il bitume nello zigurat?",o:["A decorare le pareti","A unire i mattoni e renderli impermeabili","A illuminare il tempio","A tenere lontani gli insetti"],a:1,e:"Il bitume è un catrame naturale: univa i mattoni cotti e proteggeva la costruzione dall'acqua."},
  {q:"Che cosa c'era tra gli strati di mattoni del nucleo, oltre ai mattoni?",o:["Stuoie di canne","Lastre di marmo","Travi di cedro","Lamine d'oro"],a:0,e:"Tra gli strati correvano stuoie di canne, che rinforzavano la struttura. C'erano anche piccoli fori per far uscire l'acqua piovana."},
  {q:"Quanto poteva pesare, al massimo, un mattone cotto dello zigurat?",o:["Circa 200 grammi","Circa 2 chili","Fino a circa 15 chili","Circa 100 chili"],a:2,e:"Un mattone cotto misurava circa 29 × 29 × 7 cm e poteva pesare fino a circa 15 kg."},
- {q:"In quale periodo fu costruito lo zigurat di Ur?",o:["Nell'età della Terza dinastia di Ur (Ur III)","All'epoca dei Romani","Al tempo di Alessandro Magno","Nell'età del Bronzo europea, nel 500 a.C."],a:0,e:"Appartiene all'età di Ur III, circa 2110–2003 a.C., sotto i re Ur-Nammu e Shulgi."},
- {q:"Come si chiama un sistema economico in cui i beni vengono raccolti da un'istituzione e poi distribuiti?",o:["Economia di mercato libera","Economia redistributiva","Economia del baratto","Economia digitale"],a:1,e:"Nell'epoca di Ur III gran parte della produzione veniva raccolta dal tempio e dallo Stato, registrata e poi ridistribuita."},
+ {q:"In quale periodo fu costruito lo zigurat di Ur?",o:["Nell'età della Terza dinastia di Ur (Ur III)","All'epoca dei Romani","Al tempo di Alessandro Magno","Nell'età del Bronzo europea, nel 500 a.C."],a:0,e:"Appartiene all'età di Ur III, circa 2112–2004 a.C., sotto i re Ur-Nammu e Shulgi."},
  {q:"Chi registrava su tavolette le consegne di orzo e di altri beni?",o:["I soldati","I mercanti stranieri","Gli scribi","I contadini"],a:2,e:"Gli scribi tenevano la contabilità su tavolette di argilla. Di Ur III se ne conoscono circa 120.000."},
  {q:"Che cos'è il «surplus» agricolo?",o:["Un raccolto rovinato","La parte di produzione che avanza oltre il bisogno di chi la produce","Una tassa sul bestiame","Un tipo di canale"],a:1,e:"Il surplus permetteva di mantenere sacerdoti, scribi, artigiani e operai che non lavoravano la terra."},
  {q:"Che cosa significa il segno cuneiforme AN (o DINGIR)?",o:["Casa","Re","Dio, cielo","Acqua"],a:2,e:"AN/DINGIR indica «dio» o «cielo». Il segno per «re» è LUGAL e quello per «casa, tempio» è E₂."},
